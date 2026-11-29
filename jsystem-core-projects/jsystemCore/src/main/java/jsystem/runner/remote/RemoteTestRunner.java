@@ -784,36 +784,35 @@ public class RemoteTestRunner extends DefaultReporterImpl implements ExtendTestL
 	}
 	
 	@Override
-	public void report(String title, String message, int status, boolean bold, boolean html, boolean step, boolean link) {
+	public void report(String title, String message) {
+		report(title, message, ReportStatus.REGULAR, ReportAttribute.NONE);
+	}
+	
+	@Override
+	public void report(String title, String message, ReportStatus status, ReportAttribute attribute) {
 		Message m = new Message();
+		ReportStatus safeStatus = (status != null) ? status : ReportStatus.REGULAR;
+		ReportAttribute safeAttribute = (attribute != null) ? attribute : ReportAttribute.NONE;
+
 		m.setType(RemoteMessage.M_REPORT);
 		m.addField(title);
 		m.addField(String.valueOf(message));
-		m.addField(Integer.toString(status));
-		m.addField(Boolean.toString(bold));
-		m.addField(Boolean.toString(html));
-		m.addField(Boolean.toString(step));
-		m.addField(Boolean.toString(link));
+		m.addField(safeStatus.name());
+		m.addField(safeAttribute.name());
 		sendMessage(m);
 	}
 
-	public void startLevel(String level, int place) throws IOException {
+	public void startLevel(String level) throws IOException {
 		Message m = new Message();
 		m.setType(RemoteMessage.M_LEVEL);
 		m.addField(level);
-		m.addField(Integer.toString(place));
+		m.addField(Integer.toString(0));	// place (no longer used but kept for compatibility)
 		m.addField(Integer.toString(0));
 		m.addField(Boolean.toString(true));
 		m.addField(Boolean.toString(false));
 		m.addField(Boolean.toString(false));
 		m.addField(Boolean.toString(false));
 		sendMessage(m);
-	}
-	
-	public void startLevel(String level, EnumReportLevel place)
-			throws IOException {
-		startLevel(level, place.value());
-		
 	}
 	
 	public void stopLevel() throws IOException {

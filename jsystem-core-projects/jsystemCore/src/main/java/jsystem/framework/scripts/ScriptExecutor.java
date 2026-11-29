@@ -11,6 +11,7 @@ import java.util.Properties;
 
 import jsystem.framework.fixture.FixtureManager;
 import jsystem.framework.report.ListenerstManager;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.Parameter;
 import jsystem.framework.scenario.RunningProperties;
 import jsystem.framework.scenario.Parameter.ParameterType;
@@ -162,7 +163,7 @@ public abstract class ScriptExecutor extends SystemTestCase {
 	 * @param line the line to process
 	 */
 	protected void processStdErrLine(String line) {
-		report.report(line,false);
+		report.report(line, ReportStatus.FAIL);
 	}
 
 	/**

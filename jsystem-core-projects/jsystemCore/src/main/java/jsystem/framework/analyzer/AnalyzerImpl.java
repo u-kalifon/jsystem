@@ -6,6 +6,7 @@ package jsystem.framework.analyzer;
 import jsystem.framework.IgnoreMethod;
 import jsystem.framework.report.ListenerstManager;
 import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportStatus;
 
 /**
  * Any system object implement an Analyzer as well. The Analyzer work in 2
@@ -78,14 +79,14 @@ public class AnalyzerImpl implements Analyzer {
 				parameter.setStatus(false);
 			}
 			if (!silent || (silent && (!parameter.getStatus()))) {
-				int status = Reporter.PASS;
+				ReportStatus status = ReportStatus.PASS;
 				title = (successMessage != null) ? successMessage : parameter.getTitle();
 				if (!parameter.getStatus()){
 					title = (failMessage != null) ? failMessage : parameter.getTitle();
 					if (showAsWarning) {
-						status = Reporter.WARNING;
+						status = ReportStatus.WARNING;
 					} else {
-						status = Reporter.FAIL;
+						status = ReportStatus.FAIL;
 					}
 				}
 				report.report(title, parameter.getMessage(), status);
@@ -117,7 +118,8 @@ public class AnalyzerImpl implements Analyzer {
 							+ " type, but the object to analyze is of " + testAgainstObject.getClass().getName()
 							+ " type.");
 					parameter.setStatus(false);
-					report.report(parameter.getTitle(), parameter.getMessage(), parameter.getStatus());
+					report.report(parameter.getTitle(), parameter.getMessage(), 
+						parameter.getStatus() ? ReportStatus.PASS : ReportStatus.FAIL);
 					return false;
 				} else {
 					parameter.setTestAgainst(testAgainstObject);
@@ -125,10 +127,10 @@ public class AnalyzerImpl implements Analyzer {
 				}
 			} else { // if the test against is null
 				parameter.setTitle("The object to analyze is null");
-				parameter
-						.setMessage("The object to analyze is null, please check that you run the analyze method on the right object");
+				parameter.setMessage("The object to analyze is null, please check that you run the analyze method on the right object");
 				parameter.setStatus(false);
-				report.report(parameter.getTitle(), parameter.getMessage(), parameter.getStatus());
+				report.report(parameter.getTitle(), parameter.getMessage(), 
+					parameter.getStatus() ? ReportStatus.PASS : ReportStatus.FAIL);
 				return false;
 			}
 		} catch (Throwable t) {

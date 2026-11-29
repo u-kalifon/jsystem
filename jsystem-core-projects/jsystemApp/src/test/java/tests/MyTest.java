@@ -10,10 +10,9 @@ import java.util.Random;
 
 import systemobject.tests.Device1;
 
-import com.aqua.excel.ExcelFile;
-
 import jsystem.framework.analyzer.AnalyzerParameterImpl;
 import jsystem.framework.report.Summary;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.utils.FileUtils;
 import junit.framework.SystemTestCase;
 
@@ -28,7 +27,7 @@ public class MyTest extends SystemTestCase implements DIR {
 		for (int i = 0; i < 10; i++) {
 			report.startReport("JustATest" + i, null);
 			if (i == 2 || i == 5) {
-				report.report("this one failed", null, false);
+				report.report("this one failed", ReportStatus.FAIL);
 			}
 			Thread.sleep(1000);
 			report.report("Hello");
@@ -70,7 +69,7 @@ public class MyTest extends SystemTestCase implements DIR {
 	public void testRandomTest() throws Exception{
 		Random rand = new Random(System.currentTimeMillis());
 		if(rand.nextBoolean()){
-			report.report("Test failed", null, false);
+			report.report("Test failed", ReportStatus.FAIL);
 			throw new Exception("this one failed");
 		}
 	}
@@ -82,7 +81,7 @@ public class MyTest extends SystemTestCase implements DIR {
 	}
 	
 	public void testUnicode(){
-		report.report("hello world ����", "��� ���", true);
+		report.report("hello world ����", "��� ���");
 	}
 	
 }

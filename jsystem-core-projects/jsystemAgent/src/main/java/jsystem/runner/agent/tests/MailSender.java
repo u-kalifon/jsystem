@@ -15,6 +15,7 @@ import jsystem.framework.JSystemProperties;
 import jsystem.framework.common.CommonResources;
 import jsystem.framework.report.ListenerstManager;
 import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.utils.Encryptor;
 import jsystem.utils.MailUtil;
 import jsystem.utils.StringUtils;
@@ -50,7 +51,7 @@ public class MailSender {
 
 		if (!isMailFrameworkOptionsDefined()) {
 			report.report("Can't email results, since mail properties are not configured in the JSystem properties",
-					false);
+					ReportStatus.FAIL);
 			throw new Exception(
 					"Can't email results, since mail properties are not configured in the JSystem properties");
 		}
@@ -91,7 +92,7 @@ public class MailSender {
 		} catch (Exception exception) {
 			String stackTraceAsString = StringUtils.getStackTrace(exception);
 			log.error("Problem sending mail!\n\n" + stackTraceAsString);
-			report.report("Problem sending mail! \n" + exception.getMessage(), stackTraceAsString, false);
+			report.report("Problem sending mail! \n" + exception.getMessage(), stackTraceAsString, ReportStatus.FAIL);
 			throw exception;
 		}
 	}

@@ -31,6 +31,8 @@ import jsystem.extensions.report.simpleHtmlReporter.dto.TestReportDto;
 import jsystem.framework.FrameworkOptions;
 import jsystem.framework.JSystemProperties;
 import jsystem.framework.report.ExtendTestListener;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.report.TestInfo;
 import jsystem.framework.scenario.JTestContainer;
 import jsystem.framework.scenario.flow_control.AntForLoop;
@@ -862,8 +864,8 @@ public class SimpleHtmlReporter implements ExtendLevelTestReporter, ExtendTestLi
 	}
 
 	@Override
-	public void startLevel(String levelName, jsystem.framework.report.Reporter.EnumReportLevel place) throws IOException {
-		log.debug("Starting level: " + levelName + " at place: " + place.name());	// place = CurrentPlace or MainFrame
+	public void startLevel(String levelName) throws IOException {
+		log.debug("Starting level: " + levelName);	// place = CurrentPlace or MainFrame
 		if (containerStack.isEmpty()) {
 			log.error("Cannot start level: no container is active");
 			return;
@@ -885,18 +887,6 @@ public class SimpleHtmlReporter implements ExtendLevelTestReporter, ExtendTestLi
 		ReportElementDto levelStart = ReportElementDto.newLogLevelStart(LocalDateTime.now().format(DATE_TIME_FORMATTER), logLine);
 		testReportDto.getReportElements().add(levelStart);
 		appendReportElementToScenarioJs(levelStart);
-	}
-
-	@Override
-	public void startLevel(String levelName, int place) throws IOException {
-		jsystem.framework.report.Reporter.EnumReportLevel level = jsystem.framework.report.Reporter.EnumReportLevel.CurrentPlace;
-		for (var e : jsystem.framework.report.Reporter.EnumReportLevel.values()) {
-			if (e.value() == place) {
-				level = e;
-				break;
-			}
-		}
-		startLevel(levelName, level);
 	}
 
 	@Override
@@ -970,41 +960,36 @@ public class SimpleHtmlReporter implements ExtendLevelTestReporter, ExtendTestLi
 		// No need to support this because endContainer() already does what we need
 	}
 
-	@Override
-	public void report(String title, final String message, boolean isPass, boolean bold) {
-		report(title, message, isPass ? 0 : 1, bold, false, false);
-	}
-
-	@Override
-	public void report(String title, final String message, int statusCode, boolean bold) {
-		report(title, message, statusCode, bold, false, false);
-	}
-
-	@Override
-	public void report(String title, final String message, int statusCode, boolean bold, boolean html, boolean link) {
-		Status status = switch (statusCode) {
-			case 0 -> Status.SUCCESS;
-			case 1 -> Status.FAILURE;
-			case 2 -> Status.WARNING;
-			default -> Status.SUCCESS;
-			// NOTE: there is no statusCode for ERROR, and maybe we should leave it that way (there is only FAILURE)
+	public void report(String title, final String message, ReportStatus reportStatus, ReportAttribute attribute) {
+		Status status = switch (reportStatus) {
+			case PASS -> Status.SUCCESS;
+			case FAIL -> Status.FAILURE;
+			case WARNING -> Status.WARNING;
+			default -> Status.UNKNOWN;		// typically when reportStatus == ReportStatus.REGULAR
+			// NOTE: there is no reportStatus for ERROR, which is generated only internally by this reporter
 		};
-
-		report(title, message, status, bold, html, link);
+		report(title, message, status, attribute);
 	}
 
-	public void report(String title, final String message, Status status, boolean bold, boolean html, boolean link) {
-		if (bold && !html) {
-			// we give some support for "bold" by converting it to html
+	public void report(String title, final String message, Status status, ReportAttribute attribute) {
+		if (attribute == ReportAttribute.BOLD || attribute == ReportAttribute.STEP) {
+			// we support "bold" and "step" by converting it to html
 			title = "<b>" + StringEscapeUtils.escapeHtml4(title) + "</b>";
-			html = true;
+			attribute = ReportAttribute.HTML;
+		}
+
+		String reportElementType = "regular";
+		if (attribute == ReportAttribute.HTML) {
+			reportElementType = "html";
+		}
+		if (attribute == ReportAttribute.LINK) {
+			reportElementType = isImage(message) ? "img" : "lnk";
 		}
 
 		ReportElementDto reportEntry = ReportElementDto.newReportEntry(
-			html ? "html" : link && isImage(message) ? "img" : link ? "lnk" : "regular",	// support for "bold" removed (it used to be a "step")
-			LocalDateTime.now().format(DATE_TIME_FORMATTER), title, message, status);
+			reportElementType, LocalDateTime.now().format(DATE_TIME_FORMATTER), title, message, status);
 
-		// testReportDto ,oght be null if startTest() wasn't called, for example from a @Before method
+		// testReportDto might be null if startTest() wasn't called, for example from a @Before method
 		if (testReportDto != null) {
 			testReportDto.getReportElements().add(reportEntry);
 			appendReportElementToScenarioJs(reportEntry);
@@ -1037,7 +1022,7 @@ public class SimpleHtmlReporter implements ExtendLevelTestReporter, ExtendTestLi
 			return;
 		}
 		String message = error.getMessage() != null ? error.getMessage() : "Assertion failed";
-		report("Assertion failure", message, Status.FAILURE, false, false, false);
+		report("Assertion failure", message, ReportStatus.FAIL, ReportAttribute.NONE);
 	}
 
 	@Override
@@ -1046,7 +1031,7 @@ public class SimpleHtmlReporter implements ExtendLevelTestReporter, ExtendTestLi
 			log.error("Received addError but reporter is not in an active test");
 			return;
 		}
-		report(error.getClass().getSimpleName(), StringUtils.getStackTrace(error), Status.FAILURE, false, false, false);
+		report(error.getClass().getSimpleName(), StringUtils.getStackTrace(error), ReportStatus.FAIL, ReportAttribute.NONE);
 	}
 
 	@Override
@@ -1068,7 +1053,7 @@ public class SimpleHtmlReporter implements ExtendLevelTestReporter, ExtendTestLi
 			}
 		} catch (IOException e) {
 			log.error("Failed to save file: " + fileName, e);
-			report("Fail to save file: " + fileName, StringUtils.getStackTrace(e), Status.ERROR, false, false, false);
+			report("Fail to save file: " + fileName, StringUtils.getStackTrace(e), Status.ERROR, ReportAttribute.NONE);
 		}
 	}
 
@@ -1104,6 +1089,6 @@ public class SimpleHtmlReporter implements ExtendLevelTestReporter, ExtendTestLi
 
 	@Override
 	public void setData(String data) {
-		// TODO: remove from the interface, as it's not used anywhere
+		// ignored in this reporter (consider adding it in the future)
 	}
 }

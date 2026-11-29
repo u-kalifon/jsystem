@@ -14,48 +14,48 @@ import junit.framework.SystemTestCase;
  */
 public class ReportTest extends SystemTestCase {
 	public void testReport(){
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
 	}
 	public void testReport2(){
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
-		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj", true);
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
+		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
 	}
 	
 	public void testSummary() throws Exception{

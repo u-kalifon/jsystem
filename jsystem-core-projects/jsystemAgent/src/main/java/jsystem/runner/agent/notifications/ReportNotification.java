@@ -4,21 +4,23 @@
 package jsystem.runner.agent.notifications;
 
 import jsystem.framework.report.JSystemListeners;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 
 public class ReportNotification extends RunnerNotification {
 	private static final long serialVersionUID = -4468223086225369256L;
 	private String title;
 	private String message;
-	private int status;
-	private boolean bold;
-	public ReportNotification(Object source,String title,String message,int status,boolean bold) {
+	private ReportStatus status;
+	private ReportAttribute attribute;
+	public ReportNotification(Object source, String title, String message, ReportStatus status, ReportAttribute bold) {
 		super(ReportNotification.class.getName(), source);
 		this.title = title;
 		this.message = message;
 		this.status = status;
-		this.bold = bold;
+		this.attribute = bold;
 	}
 	public void invokeDispatcher(JSystemListeners dispatcher){
-		dispatcher.report( title, message,  status, bold);
+		dispatcher.report( title, message,  status, attribute);
 	}
 }

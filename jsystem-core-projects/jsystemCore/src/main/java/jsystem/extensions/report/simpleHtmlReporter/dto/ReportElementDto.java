@@ -66,7 +66,7 @@ public class ReportElementDto {
 
     public static ReportElementDto newReportEntry(String type, String timeStamp, String title, String message, Status status) {
         ReportElementDto element = new ReportElementDto();
-        element.setType(type);      // "regular", "html", "lnk"
+        element.setType(type);      // "regular", "html", "lnk", "img"
         element.setStatus(status);
         element.setTime(timeStamp);
         element.setTitle(title);

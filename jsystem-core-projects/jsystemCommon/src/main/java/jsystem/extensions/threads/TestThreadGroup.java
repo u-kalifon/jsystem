@@ -3,16 +3,11 @@
  */
 package jsystem.extensions.threads;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 
 import jsystem.framework.fixture.FixtureManager;
 import jsystem.framework.report.ListenerstManager;
-import jsystem.framework.report.ReportElement;
-import jsystem.framework.report.Reporter;
-import jsystem.framework.report.Reporter.EnumReportLevel;
-import junit.framework.AssertionFailedError;
+import jsystem.framework.report.Reporter.ReportStatus;
 import junit.framework.SystemTestCase;
 import junit.framework.TestListener;
 import junit.framework.TestResult;
@@ -47,7 +42,7 @@ public class TestThreadGroup {
 	 * Start the execution of all the tests that were added.
 	 */
 	public void start(){
-		ListenerstManager.getInstance().startBufferingReports(true);
+		// ListenerstManager.getInstance().startBufferingReports(true);
 		for (String threadName : threadedTests.keySet()) {
 			threadedTests.get(threadName).setName(threadName);
 			
@@ -76,72 +71,72 @@ public class TestThreadGroup {
 		
 		for (String threadName : threadedTests.keySet()) {
 			if(threadedTests.get(threadName).isAlive()){
-				ListenerstManager.getInstance().report("Thread name '" + threadName + "' was still alive after timeout - interrupting thread", false);
+				ListenerstManager.getInstance().report("Thread name '" + threadName + "' was still alive after timeout - interrupting thread", ReportStatus.FAIL);
 				threadedTests.get(threadName).interrupt();
 			}
 		}
-		ListenerstManager.getInstance().stopBufferingReports();
-		List<ReportElement> list = ListenerstManager.getInstance().getReportsBuffer();
-		if (list == null){
-			return;
-		}
-		ListenerstManager.getInstance().clearReportsBuffer();
-		HashMap<String, List<ReportElement>> reportsGroup = new HashMap<String, List<ReportElement>>();
-		//sort reports according to the threaded tests
-		for(ReportElement el: list){
-			if(!reportsGroup.containsKey(el.getOriginator())){
-				ArrayList<ReportElement> group = new ArrayList<ReportElement>();
-				reportsGroup.put(el.getOriginator(), group);
-			}
-			reportsGroup.get(el.getOriginator()).add(el);
-		}
+		// ListenerstManager.getInstance().stopBufferingReports();
+		// List<ReportElement> list = ListenerstManager.getInstance().getReportsBuffer();
+		// if (list == null){
+		// 	return;
+		// }
+		// ListenerstManager.getInstance().clearReportsBuffer();
+		// HashMap<String, List<ReportElement>> reportsGroup = new HashMap<String, List<ReportElement>>();
+		// // sort reports according to the threaded tests
+		// for(ReportElement el: list){
+		// 	if(!reportsGroup.containsKey(el.getOriginator())){
+		// 		ArrayList<ReportElement> group = new ArrayList<ReportElement>();
+		// 		reportsGroup.put(el.getOriginator(), group);
+		// 	}
+		// 	reportsGroup.get(el.getOriginator()).add(el);
+		// }
 		
-		if (TestThreadFactory.getInstance().isRunInParallel()){
-			for (String threadName : threadedTests.keySet()) {
-				ListenerstManager.getInstance().startLevel(threadName, EnumReportLevel.CurrentPlace);
-				//print buffered reports under correct level
-				for(ReportElement el: reportsGroup.get(threadName)){		
-					//set threaded test fail status
-					if (el.getStatus() == Reporter.FAIL){
-						threadedTests.get(threadName).setPass(false);
-						// if report fail was found
-						if (threadedTests.get(threadName).getTest().getTestResult().wasSuccessful()){
-							threadedTests.get(threadName).setFailReports(true);
-						}
-						// if exception fail was found
-						else {							
-							continue;
-						}
-					}
-					ListenerstManager.getInstance().report(el);
-				}
+		// if (TestThreadFactory.getInstance().isRunInParallel()){
+		// 	for (String threadName : threadedTests.keySet()) {
+		// 		ListenerstManager.getInstance().startLevel(threadName);
+		// 		//print buffered reports under correct level
+		// 		for(ReportElement el: reportsGroup.get(threadName)){		
+		// 			//set threaded test fail status
+		// 			if (el.getStatus() == Reporter.FAIL){
+		// 				threadedTests.get(threadName).setPass(false);
+		// 				// if report fail was found
+		// 				if (threadedTests.get(threadName).getTest().getTestResult().wasSuccessful()){
+		// 					threadedTests.get(threadName).setFailReports(true);
+		// 				}
+		// 				// if exception fail was found
+		// 				else {							
+		// 					continue;
+		// 				}
+		// 			}
+		// 			ListenerstManager.getInstance().report(el);
+		// 		}
 
-				if (!threadedTests.get(threadName).isPass()){
-					if (threadedTests.get(threadName).isFailReports()){
-						threadedTests.get(threadName).setPass(false);
-						//print exception fail report, if exist
-						threadedTests.get(threadName).getTest().setPass(false);
-						threadedTests.get(threadName).getTest().getTestResult().addFailure(threadedTests.get(threadName).getTest(),
-																							   new AssertionFailedError("Fail report was submitted"));			
-						threadedTests.get(threadName).setThrown(threadedTests.get(threadName).getTest().getTestResult().failures().nextElement().thrownException());			
-						ListenerstManager.getInstance().addFailure(threadedTests.get(threadName).getTest(), (AssertionFailedError)threadedTests.get(threadName).getThrown());
-					}
-					else if (threadedTests.get(threadName).getTest().getTestResult().errorCount() > 0) {
-						//print exception message, if thrown
-						threadedTests.get(threadName).getTest().setPass(false);
-						threadedTests.get(threadName).setThrown(threadedTests.get(threadName).getTest().getTestResult().errors().nextElement().thrownException());			
-						ListenerstManager.getInstance().addError(threadedTests.get(threadName).getTest(), threadedTests.get(threadName).getThrown());
-					}
-				}
+		// 		if (!threadedTests.get(threadName).isPass()){
+		// 			if (threadedTests.get(threadName).isFailReports()){
+		// 				threadedTests.get(threadName).setPass(false);
+		// 				//print exception fail report, if exist
+		// 				threadedTests.get(threadName).getTest().setPass(false);
+		// 				threadedTests.get(threadName).getTest().getTestResult().addFailure(threadedTests.get(threadName).getTest(),
+		// 																					   new AssertionFailedError("Fail report was submitted"));			
+		// 				threadedTests.get(threadName).setThrown(threadedTests.get(threadName).getTest().getTestResult().failures().nextElement().thrownException());			
+		// 				ListenerstManager.getInstance().addFailure(threadedTests.get(threadName).getTest(), (AssertionFailedError)threadedTests.get(threadName).getThrown());
+		// 			}
+		// 			else if (threadedTests.get(threadName).getTest().getTestResult().errorCount() > 0) {
+		// 				//print exception message, if thrown
+		// 				threadedTests.get(threadName).getTest().setPass(false);
+		// 				threadedTests.get(threadName).setThrown(threadedTests.get(threadName).getTest().getTestResult().errors().nextElement().thrownException());			
+		// 				ListenerstManager.getInstance().addError(threadedTests.get(threadName).getTest(), threadedTests.get(threadName).getThrown());
+		// 			}
+		// 		}
 			
-				ListenerstManager.getInstance().stopLevel();
-			}
-		}
-		else {
-			for(ReportElement el: reportsGroup.get("main")){
-				ListenerstManager.getInstance().report(el);
-			}
-		}
+		// 		ListenerstManager.getInstance().stopLevel();
+		// 	}
+		// }
+		// else {
+		// 	for(ReportElement el: reportsGroup.get("main")){
+		// 		ListenerstManager.getInstance().report(el);
+		// 	}
+		// }
 		
 		TestThreadFactory.getInstance().removeGroup(groupName);
 	}

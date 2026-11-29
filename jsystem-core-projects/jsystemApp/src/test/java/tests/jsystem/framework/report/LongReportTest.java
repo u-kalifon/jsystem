@@ -8,7 +8,7 @@ import junit.framework.SystemTestCase;
 public class LongReportTest extends SystemTestCase {
 	public void testLongReport(){
 		for (int i = 0; i < 1000; i++){
-			report.report("report " +i, "report message\n this is the report message. it's present inthe link from the report title", true);
+			report.report("report " +i, "report message\n this is the report message. it's present inthe link from the report title");
 		}
 	}
 

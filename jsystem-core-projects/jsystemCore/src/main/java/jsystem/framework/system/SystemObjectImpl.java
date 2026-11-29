@@ -20,7 +20,7 @@ import jsystem.framework.RunProperties;
 import jsystem.framework.analyzer.AnalyzerImpl;
 import jsystem.framework.report.ListenerstManager;
 import jsystem.framework.report.Reporter;
-import jsystem.framework.report.Reporter.EnumReportLevel;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.sut.Sut;
 import jsystem.framework.sut.SutFactory;
 import jsystem.utils.beans.BeanElement;
@@ -549,9 +549,9 @@ public abstract class SystemObjectImpl extends AnalyzerImpl implements SystemObj
 
 	/**
 	 * This flag allows the test to control the amount of messages the system object sends to the reporter. <br>
-	 * {@link SystemObjectImpl#report(String)} <br> {@link SystemObjectImpl#report(String, int)} <br>
-	 * {@link SystemObjectImpl#report(String, String, int)} <br> {@link SystemObjectImpl#report(String, String, boolean)} <br>
-	 * {@link SystemObjectImpl#startLevel(String, EnumReportLevel)} <br> {@link SystemObjectImpl#stopLevel()}
+	 * {@link SystemObjectImpl#report(String)} <br> {@link SystemObjectImpl#report(String, ReportStatus)} <br>
+	 * {@link SystemObjectImpl#report(String, String, ReportStatus)} <br>
+	 * {@link SystemObjectImpl#startLevel(String)} <br> {@link SystemObjectImpl#stopLevel()}
 	 */
 	protected boolean printStatuses = true;
 
@@ -574,7 +574,7 @@ public abstract class SystemObjectImpl extends AnalyzerImpl implements SystemObj
 	 * @param title
 	 */
 	protected void report(String title) {
-		report(title, Reporter.PASS);
+		report(title, ReportStatus.REGULAR);
 	}
 
 	/**
@@ -583,7 +583,7 @@ public abstract class SystemObjectImpl extends AnalyzerImpl implements SystemObj
 	 * @param title
 	 * @param status
 	 */
-	protected void report(String title, int status) {
+	protected void report(String title, ReportStatus status) {
 		if (isPrintStatuses()) {
 			report(title, null, status);
 		}
@@ -596,30 +596,10 @@ public abstract class SystemObjectImpl extends AnalyzerImpl implements SystemObj
 	 * @param message
 	 * @param status
 	 */
-	protected void report(String title, String message, int status) {
+	protected void report(String title, String message, ReportStatus status) {
 		if (isPrintStatuses()) {
 			report.report(title, message, status);
 		}
-	}
-
-	/**
-	 * This method sends report message only if {@link SystemObjectImpl#printStatuses} == true
-	 */
-	protected void report(String title, String message, boolean status) {
-		if (isPrintStatuses()) {
-			report.report(title, message, status);
-		}
-
-	}
-
-	/**
-	 * This method starts report level only if {@link SystemObjectImpl#printStatuses} == true The level will start in CurrentPlace.
-	 * 
-	 * @param message
-	 * @throws IOException
-	 */
-	protected void startLevel(String message) throws IOException {
-		startLevel(message, EnumReportLevel.CurrentPlace);
 	}
 
 	/**
@@ -630,9 +610,9 @@ public abstract class SystemObjectImpl extends AnalyzerImpl implements SystemObj
 	 *            Where to start the level
 	 * @throws IOException
 	 */
-	protected void startLevel(String message, EnumReportLevel level) throws IOException {
+	protected void startLevel(String message) throws IOException {
 		if (isPrintStatuses()) {
-			report.startLevel(message, level);
+			report.startLevel(message);
 		}
 	}
 

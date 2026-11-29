@@ -5,7 +5,7 @@
  */
 package tests.jsystem.framework.report;
 
-import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportStatus;
 import junit.framework.SystemTestCase;
 
 
@@ -14,10 +14,10 @@ import junit.framework.SystemTestCase;
  *
  */
 public class WarningTest extends SystemTestCase {
-	public void testReportLevels(){
-		report.report("This is a warning","This is the warning message", Reporter.WARNING, false);
+	public void testReportWarning(){
+		report.report("This is a warning","This is the warning message", ReportStatus.WARNING);
 	}
 	public void testReportFail(){
-		report.report("This is a fail","This is the warning message",  false);
+		report.report("This is a fail","This is the warning message");
 	}
 }

@@ -9,9 +9,9 @@ public class TestExample extends SystemTestCase {
 	
 	public void testExample() throws Exception{
 		report.step("This is an example of test report");
-		report.report("This is the first step", "step 1", true);
+		report.report("This is the first step", "step 1");
 		sleep(2000);
-		report.report("This is the second step", "step 2", true);
+		report.report("This is the second step", "step 2");
 		//assertEquals(true,false);
 		//throw new Exception("xxx");
 	}

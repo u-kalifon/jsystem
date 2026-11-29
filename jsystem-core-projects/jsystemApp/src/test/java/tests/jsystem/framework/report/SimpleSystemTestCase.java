@@ -8,7 +8,7 @@ import junit.framework.SystemTestCase;
 public class SimpleSystemTestCase extends SystemTestCase{
     public void testReporting(){
         report.report("testing1");
-        report.report("testing", "xxxxxx", true);
+        report.report("testing", "xxxxxx");
         report.report("testing", new Exception("xxxx"));
     }
 }

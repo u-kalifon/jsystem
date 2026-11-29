@@ -3,7 +3,6 @@ package jsystem.extensions.report.simpleHtmlReporter;
 import java.io.IOException;
 
 import jsystem.framework.report.ExtendTestReporter;
-import jsystem.framework.report.Reporter.EnumReportLevel;
 
 public interface ExtendLevelTestReporter extends ExtendTestReporter{
 
@@ -15,17 +14,7 @@ public interface ExtendLevelTestReporter extends ExtendTestReporter{
 	 *            -by the "EnumReportLevel" Enum
 	 * @throws IOException
 	 */
-	public abstract void startLevel(String level, EnumReportLevel place) throws IOException;
-
-	/**
-	 * Start new level
-	 * 
-	 * @param levelName
-	 * @param place
-	 *            -may be Reporter.MainFrame or Reporter.CurrentPlace
-	 * @throws IOException
-	 */
-	public abstract void startLevel(String levelName, int place) throws IOException;
+	public abstract void startLevel(String level) throws IOException;
 
 	/**
 	 * stop current level .Insert from

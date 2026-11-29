@@ -22,6 +22,8 @@ import jsystem.framework.JSystemProperties;
 import jsystem.framework.report.ExtendTestListener;
 import jsystem.framework.report.ExtendTestReporter;
 import jsystem.framework.report.TestInfo;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.JTestContainer;
 import jsystem.framework.scenario.flow_control.AntForLoop;
 import jsystem.utils.FileUtils;
@@ -379,16 +381,6 @@ public class JUnitReporter implements ExtendTestReporter, ExtendTestListener {
 	}
 
 	@Override
-	public void report(String title, String message, boolean isPass, boolean bold) {
-
-	}
-
-	@Override
-	public void report(String title, String message, int status, boolean bold) {
-
-	}
-
-	@Override
 	public void startLoop(AntForLoop loop, int count) {
 
 	}
@@ -414,7 +406,7 @@ public class JUnitReporter implements ExtendTestReporter, ExtendTestListener {
 	}
 
 	@Override
-	public void report(String title, String message, int status, boolean bold, boolean html, boolean link) {
+	public void report(String title, String message, ReportStatus reportStatus, ReportAttribute attribute) {
 
 	}
 

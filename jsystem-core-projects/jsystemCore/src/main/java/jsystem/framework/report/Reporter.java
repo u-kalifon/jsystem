@@ -4,7 +4,6 @@
 package jsystem.framework.report;
 
 import java.io.IOException;
-import java.util.List;
 
 import jsystem.framework.system.SystemObjectImpl;
 import junit.framework.SystemTestCase;
@@ -22,62 +21,19 @@ import junit.framework.SystemTestCase;
  * @author Guy Arieli
  */
 public interface Reporter extends InteractiveReporter{
-	
-	public enum EnumReportLevel{
-		CurrentPlace(0),
-		MainFrame(1);
-		
-		private int value;
-		
-		EnumReportLevel(int value){
-			this.value = value;
-		}
-		
-		public int value(){
-			return value;
-		}
-	}
-	
-	public static enum ReportAttribute{
-		BOLD, LINK, HTML, STEP;
-	}
-	
-	/**
-	 * Pass report status
-	 */
+
+	// DEPRECATED consts, which are still used in some places in the code
 	public static final int PASS = 0;
-
-	/**
-	 * Warning report status
-	 */
-	public static final int WARNING = 2;
-	/**
-	 * Fail report status
-	 */
 	public static final int FAIL = 1;
+	public static final int WARNING = 2;
 
-
-
-	/**
-	 * use for LevelHtmlReporter
-	 */
-	public static final int CurrentPlace = 0;
-
-	public static final int MainFrame = 1;
-
-	/**
-	 * Post a test report
-	 * 
-	 * @param title
-	 *            Report title.
-	 * @param message
-	 *            Report message.
-	 * @param status
-	 *            report status.
-	 * @param bold
-	 *            bold report.
-	 */
-	void report(String title, String message, boolean status, boolean bold);
+	public enum ReportAttribute{
+		NONE, BOLD, LINK, HTML, STEP;
+	}
+	
+	public enum ReportStatus{
+		REGULAR, PASS, WARNING, FAIL;
+	}
 
 	/**
 	 * Post a test report
@@ -88,8 +44,30 @@ public interface Reporter extends InteractiveReporter{
 	 *            Report message.
 	 * @param status
 	 *            report status.
+	 * @param attribute
+	 *            report attribute.
 	 */
-	void report(String title, String message, boolean status);
+	void report(String title, String message, ReportStatus status, ReportAttribute attribute);
+
+	/**
+	 * Post a test report
+	 * 
+	 * @param title
+	 *            Report title.
+	 * @param message
+	 *            Report message.
+	 * @param status
+	 *            report status.
+	 */
+	void report(String title, String message, ReportStatus status);
+	
+	/**
+	 * 
+	 * @param title - Report title
+	 * @param message - Report message
+	 * @param attribute - Can hold one of the following values: REGULAR, BOLD, LINK, HTML
+	 */
+	void report(String title, String message, ReportAttribute attribute);
 
 	/**
 	 * Post a test report
@@ -99,7 +77,14 @@ public interface Reporter extends InteractiveReporter{
 	 * @param status
 	 *            report status.
 	 */
-	void report(String title, boolean status);
+	void report(String title, ReportStatus status);
+	
+	/**
+	 * 
+	 * @param title - Report title
+	 * @param attribute - Can hold one of the following values: REGULAR, BOLD, LINK, HTML
+	 */
+	public void report(String title, ReportAttribute attribute);
 
 	/**
 	 * Post a test report
@@ -108,6 +93,16 @@ public interface Reporter extends InteractiveReporter{
 	 *            Report title.
 	 */
 	void report(String title);
+
+	/**
+	 * Post a test report
+	 * 
+	 * @param title
+	 *            Report title.
+	 * @param message
+	 *            Report message.
+	 */
+	void report(String title, String message);
 
 	/**
 	 * Post a BOLD step report<br>
@@ -132,37 +127,6 @@ public interface Reporter extends InteractiveReporter{
 	void report(String title, Throwable t);
 
 	/**
-	 * Set the reports to be silent. The silent status is false by default and
-	 * set to false every new test.
-	 * 
-	 * @param status
-	 *            if set to true no reports will be seen.
-	 */
-	void setSilent(boolean status);
-	
-	/**
-	 * returns if the reports is silent. The silent status is false by default and
-	 * set to false every new test.
-	 * 
-	 * @return status
-	 *            if true no reports will be seen.
-	 */
-	boolean isSilent();
-
-	/**
-	 * Report a HTML content. The message of the report as asumed to be in HTML
-	 * format.
-	 * 
-	 * @param title
-	 *            report title.
-	 * @param html
-	 *            report message in HTML format.
-	 * @param status
-	 *            report status.
-	 */
-	public void reportHtml(String title, String html, boolean status);
-
-	/**
 	 * Add link
 	 * 
 	 * @param title
@@ -184,62 +148,21 @@ public interface Reporter extends InteractiveReporter{
 	public void saveFile(String fileName, byte[] content);
 
 	/**
-	 * Post a test report
-	 * 
-	 * @param title
-	 *            Report title.
-	 * @param message
-	 *            Report message.
-	 * @param status
-	 *            report status can be PASS, FAIL or WARNING.
-	 * @param bold
-	 *            bold report.
-	 */
-	public void report(String title, String message, int status, boolean bold);
-
-	/**
 	 * Set an XML test export data (will be used by the reporting application).
 	 * 
 	 * @param data
 	 *            the XML data.
 	 */
 	public void setData(String data);
-
-
-	/**
-	 * start new level
-	 * 
-	 * @param level
-	 *            level name
-	 * @param place
-	 *            may be Reporter.MainFrame or Reporter.CurrentPlace
-	 * @throws IOException
-	 */
-	public void startLevel(String level, int place) throws IOException;
-	
 	
 	/**
-	 * start new level in Reporter.currentPlace
+	 * start new level in the current level
 	 * 
 	 * @param level
 	 *            level name
 	 * @throws IOException
 	 */
 	public void startLevel(String level) throws IOException;
-	
-	/**
-	 * start new level
-	 * 
-	 * @param level
-	 *            level name
-	 * @param place
-	 *            may be Reporter.MainFrame or Reporter.CurrentPlace
-	 * @throws IOException
-	 */
-	public void startLevel(String level, EnumReportLevel place) throws IOException;
-	
-	
-	
 
 	/**
 	 * Close current level and go back to previous level
@@ -338,28 +261,6 @@ public interface Reporter extends InteractiveReporter{
 	public void setFailToWarning(boolean failToWarning);
 
 	/**
-	 * Add a report to all the register reporters
-	 * 
-	 * @param title
-	 *            the report title.
-	 * @param message
-	 *            the report message
-	 * @param status
-	 *            the report status. {@link #PASS}, {@link #FAIL},
-	 *            {@link #WARNING}
-	 * @param bold
-	 *            if set to true the report will be seen bold.
-	 * @param html
-	 *            if set to true the report message will considered html formated.
-	 * @param step
-	 *            if set to true the report will be considered as step.
-	 * @param link
-	 *            if set to true the report will be considered as link.
-	 */
-	public void report(String title, String message, int status, boolean bold,
-			boolean html, boolean step, boolean link);
-
-	/**
 	 * Get the current test folder. For example for the first test it will be
 	 * /log/current/test1 It should be used for file attachment to the current
 	 * test log.
@@ -367,55 +268,6 @@ public interface Reporter extends InteractiveReporter{
 	 * @return the current directory from the user.dir
 	 */
 	public String getCurrentTestFolder();
-	
-	/**
-	 * Get the last report file created
-     * for example: report17.html
-	 * 
-	 * @return the latest report file name
-	 */
-	public String getLastReportFile();
-
-	/**
-	 * Start to buffer all the reports. The reporters will not recieve any
-	 * reporting events. The reports are saved in ReportElement object. In any
-	 * case new test will start were buffering is off.
-	 */
-	public void startBufferingReports();
-	/**
-	 * Start to buffer all the reports. The reporters will not recieve any
-	 * reporting events. The reports are saved in ReportElement object. In any
-	 * case new test will start were buffering is off.
-	 * @param printBufferdReportsInRunTime
-	 */
-	public void startBufferingReports(boolean printBufferdReportsInRunTime);
-
-	/**
-	 * Stop buffering reports.
-	 * 
-	 */
-	public void stopBufferingReports();
-
-	/**
-	 * Get all the reports that were buffered.
-	 * 
-	 * @return list with all the ReportElement's
-	 */
-	public List<ReportElement> getReportsBuffer();
-
-	/**
-	 * Clear the reports buffer.
-	 * 
-	 */
-	public void clearReportsBuffer();
-
-	/**
-	 * report the information in the report element
-	 * 
-	 * @param report
-	 *            a report element
-	 */
-	public void report(ReportElement report);
 
 	/**
 	 * add a property. The properties can be seen in the reporting system
@@ -441,53 +293,4 @@ public interface Reporter extends InteractiveReporter{
 	 * @param value - property value
 	 */
 	public void setContainerProperties(int ancestorLevel,String key,String value);
-
-	/**
-	 * Post a test report
-	 * 
-	 * @param title
-	 *            Report title.
-	 * @param status
-	 *            report status can be PASS, FAIL or WARNING.
-	 */
-	public void report(String title, int status);
-
-	
-	/**
-	 * Post a test report
-	 * 
-	 * @param title
-	 *            Report title.
-	 * @param message
-	 *            Report message.
-	 * @param status
-	 *            report status can be PASS, FAIL or WARNING.
-	 */
-	public void report(String title, String message, int status);
-	
-
-	/**
-	 * 
-	 * @param title - Report title
-	 * @param attribute - Can hold one of the following values: BOLD, LINK, HTML, STEP
-	 */
-	public void report(String title, ReportAttribute attribute);
-	
-	
-	/**
-	 * 
-	 * @param title - Report title
-	 * @param message - Report message
-	 * @param attribute - Can hold one of the following values: BOLD, LINK, HTML, STEP
-	 */
-	public void report(String title, String message, ReportAttribute attribute);
-    
-	/**
-	 * 
-	 * @param title - Report title
-	 * @param message - Report message
-	 * @param status - Pass, Fail, Warning
-	 * @param attribute - Can hold one of the following values: BOLD, LINK, HTML, STEP
-	 */
-	public void report(String title, String message, int status, ReportAttribute attribute);
 }

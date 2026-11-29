@@ -24,6 +24,7 @@ import jsystem.framework.report.JSystemListeners;
 import jsystem.framework.report.ListenerstManager;
 import jsystem.framework.report.RunnerListenersManager;
 import jsystem.framework.report.TestInfo;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.JTest;
 import jsystem.framework.scenario.JTestContainer;
 import jsystem.framework.scenario.RunnerFixture;
@@ -217,7 +218,7 @@ public class ScenarioExecutor implements ExecutionListener {
 		} catch (InterruptedException e) {
 			// ignored
 		}
-		ListenerstManager.getInstance().report("The test was interrupted by the user", false);
+		ListenerstManager.getInstance().report("The test was interrupted by the user", ReportStatus.FAIL);
 		ListenerstManager.getInstance().endTest(null);
 		remoteExit = true;
 		runEnd = true;

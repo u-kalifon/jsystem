@@ -21,7 +21,7 @@ import jsystem.framework.TestProperties;
 import jsystem.framework.common.CommonResources;
 import jsystem.framework.report.JSystemListeners;
 import jsystem.framework.report.ListenerstManager;
-import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.Parameter;
 import jsystem.runner.agent.publisher.PublisherException;
 import jsystem.runner.agent.publisher.PublisherManager;
@@ -229,11 +229,11 @@ public class PublishTest extends SystemTestCase4 {
 				ListenerstManager.getInstance().initReporters();
 			}
 		} catch (PublisherException e) {
-			report.report("Publishing process failed", StringUtils.getStackTrace(e), Reporter.WARNING);
+			report.report("Publishing process failed", StringUtils.getStackTrace(e), ReportStatus.WARNING);
 		} catch (IllegalStateException e) {
-			report.report("Operation aborted due to illegal state: " + e.getMessage(), Reporter.WARNING);
+			report.report("Operation aborted due to illegal state: " + e.getMessage(), ReportStatus.WARNING);
 		} catch (Exception e) {
-			report.report("Notification process failed", StringUtils.getStackTrace(e), Reporter.WARNING);
+			report.report("Notification process failed", StringUtils.getStackTrace(e), ReportStatus.WARNING);
 		}
 
 	}

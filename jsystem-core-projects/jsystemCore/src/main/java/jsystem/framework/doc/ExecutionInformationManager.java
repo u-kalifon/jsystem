@@ -7,6 +7,8 @@ import java.util.ArrayList;
 
 import jsystem.extensions.report.html.summary.Table;
 import jsystem.framework.report.ListenerstManager;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import junit.framework.AssertionFailedError;
 import junit.framework.Test;
 import junit.framework.TestListener;
@@ -84,7 +86,7 @@ public class ExecutionInformationManager implements TestListener{
 				table[i+1] = new String[]{Long.toString((element.getTime() - testStartTime)/ 1000), element.getSource(), element.getDescription()};
 			}
 			Table t = new Table(table);
-			ListenerstManager.getInstance().reportHtml("Test information", t.toString(), true);
+			ListenerstManager.getInstance().report("Test information", t.toString(), ReportStatus.PASS, ReportAttribute.HTML);
 		}
 		informationAdded = false;
 	}

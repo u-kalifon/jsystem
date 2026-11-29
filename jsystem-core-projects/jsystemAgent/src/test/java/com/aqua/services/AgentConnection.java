@@ -15,6 +15,7 @@ import jsystem.framework.FrameworkOptions;
 import jsystem.framework.JSystemProperties;
 import jsystem.framework.RunProperties;
 import jsystem.framework.common.CommonResources;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.system.SystemObjectImpl;
 import jsystem.runner.agent.clients.JSystemAgentClient;
 import jsystem.utils.FileUtils;
@@ -121,7 +122,7 @@ public class AgentConnection extends SystemObjectImpl {
 				client.shutAgentDown();
 				Thread.sleep(30000);
 			}catch (Exception e) {
-				report.report("The agent is down  - as expected",true);
+				report.report("The agent is down  - as expected");
 				return true;
 			}
 		}
@@ -140,7 +141,7 @@ public class AgentConnection extends SystemObjectImpl {
 			dstDir.mkdir();
 			return true;
 		} else {
-			report.report("the Directory " + dstDir + " is already exists", 1);
+			report.report("the Directory " + dstDir + " already exists", ReportStatus.FAIL);
 			return false;
 		}
 	}
@@ -234,8 +235,7 @@ public class AgentConnection extends SystemObjectImpl {
 					FileUtils.copyFile(toCopy, new File(agentDir, file));
 				}
 			} catch (Exception e) {
-				report.report("Failed Copying file " + file, StringUtils
-						.getStackTrace(e), true);
+				report.report("Failed Copying file " + file, StringUtils.getStackTrace(e));
 			}
 		}
 

@@ -4,6 +4,7 @@
 package com.aqua.services.fixtures;
 
 import jsystem.framework.fixture.Fixture;
+import jsystem.framework.report.Reporter.ReportStatus;
 
 import com.aqua.services.AgentConnection;
 
@@ -37,7 +38,7 @@ public class AgentFixture extends Fixture {
 	public void tearDown() throws Exception {
 		agentConnection = (AgentConnection)system.getSystemObject("AgentConnection");
 		if (!agentConnection.stopAgent()) {
-			report.report("Failed shutting down the agent",false);
+			report.report("Failed shutting down the agent", ReportStatus.FAIL);
 		}
 	}
 
