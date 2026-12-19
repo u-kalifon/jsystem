@@ -386,7 +386,7 @@ public class RemoteExecutorImpl implements RemoteExecutor {
 						// Deprecated: ignored. Kept to preserve RemoteMessage ordinal values on the wire.
 						break;
 					case M_STEP:
-						reporter.step(m.getField(0));
+						// Deprecated: ignored. Kept to preserve RemoteMessage ordinal values on the wire.
 						break;
 					case M_TEST_START:
 						if (!running) {

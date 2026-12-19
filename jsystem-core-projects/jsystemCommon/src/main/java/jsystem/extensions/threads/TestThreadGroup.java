@@ -62,12 +62,12 @@ public class TestThreadGroup {
 	 * @throws Exception
 	 */
 	public void join(long timeout) throws Exception{
-		ListenerstManager.getInstance().report("Joining " + threadedTests.size()+ " running tests");
+		ListenerstManager.getInstance().report("TestThreadGroup.join(): Joining " + threadedTests.size()+ " running tests", ReportStatus.REGULAR);
 		for (String threadName : threadedTests.keySet()) {
 			threadedTests.get(threadName).join(timeout);
 		}
 		
-		ListenerstManager.getInstance().report("Finished joining " + threadedTests.size() + " running tests");
+		ListenerstManager.getInstance().report("Finished joining " + threadedTests.size() + " running tests", ReportStatus.REGULAR);
 		
 		for (String threadName : threadedTests.keySet()) {
 			if(threadedTests.get(threadName).isAlive()){

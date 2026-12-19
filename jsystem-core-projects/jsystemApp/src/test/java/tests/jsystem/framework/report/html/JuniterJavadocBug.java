@@ -3,6 +3,7 @@
  */
 package tests.jsystem.framework.report.html;
 
+import jsystem.framework.report.Reporter.ReportStatus;
 import junit.framework.SystemTestCase;
 
 public class JuniterJavadocBug extends SystemTestCase{
@@ -17,14 +18,15 @@ public class JuniterJavadocBug extends SystemTestCase{
 	  report.step("*************************"); 
 	  */
 
-	  report.report("test 1");
+	  report.report("test 1", ReportStatus.PASS);
 	 }
 	 
 	 public void test2(){
 	 	
 	 }
+
 	 public void testColloredTitles(){
-		 report.report("!DOCTYPE HTML<font COLOR=\"#aaaaaa\">hello</font>");
+		 report.report("!DOCTYPE HTML<font COLOR=\"#aaaaaa\">hello</font>", ReportStatus.PASS);
 	 }
 	}
 

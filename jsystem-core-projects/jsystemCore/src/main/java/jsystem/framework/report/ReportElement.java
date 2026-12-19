@@ -18,8 +18,6 @@ public class ReportElement {
 
 	private boolean bold = false;
 
-	private boolean step = false;
-
 	private boolean link = false;
 
 	private boolean html = false;
@@ -88,14 +86,6 @@ public class ReportElement {
 
 	public void setStatus(int status) {
 		this.status = status;
-	}
-
-	public boolean isStep() {
-		return step;
-	}
-
-	public void setStep(boolean step) {
-		this.step = step;
 	}
 
 	public boolean isProperties() {

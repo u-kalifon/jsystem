@@ -13,6 +13,7 @@ import jsystem.framework.FrameworkOptions;
 import jsystem.framework.JSystemProperties;
 import jsystem.framework.report.ListenerstManager;
 import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.Scenario;
 import jsystem.framework.scenario.ScenariosManager;
 import jsystem.framework.sut.SutFactory;
@@ -87,7 +88,7 @@ public class RemoteAgentClient extends JSystemAgentClient {
 		}
 		// run
 		getMbeanProxy().run();
-		report.report("Agent was signaled to run");
+		report.report("Agent was signaled to run", ReportStatus.REGULAR);
 	}
 
 	@Override
@@ -191,6 +192,7 @@ public class RemoteAgentClient extends JSystemAgentClient {
 		}
 	}
 
+	@SuppressWarnings("deprecation")
 	public static void syncAgentsWithLocalProject(JSystemAgentClient[] clients, boolean loadProjectZip, boolean haltOnError)
 			throws Exception {
 		
@@ -241,7 +243,7 @@ public class RemoteAgentClient extends JSystemAgentClient {
 
 		@Override
 		public void notifyProgress(String message, int progress) {
-			report.report(message);
+			report.report(message, ReportStatus.REGULAR);
 		}
 	}
 }

@@ -5,10 +5,11 @@ package systemobject.examples;
 
 import jsystem.framework.report.ListenerstManager;
 import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportStatus;
 import junit.framework.SystemTestCase;
 
 public class ThreadExampleTest extends SystemTestCase {
-	
+	@SuppressWarnings("deprecation")
 	public void testWithWaitForThread() throws Exception {
 		IxiaWork work = new IxiaWork();
 		Thread t = new Thread(work);
@@ -18,13 +19,13 @@ public class ThreadExampleTest extends SystemTestCase {
 		//
 		work.waitForWorktoFinish();
 		
-		report.report("Thread work is done ... ");
+		report.report("Thread work is done ... ", ReportStatus.PASS);
 		//
 		//
 		//
-		
 	}
 	
+	@SuppressWarnings("deprecation")
 	public void testWithBusyWaitForThread() throws Exception {
 		IxiaWork work = new IxiaWork();
 		Thread t = new Thread(work);
@@ -37,11 +38,10 @@ public class ThreadExampleTest extends SystemTestCase {
 			report.report("monitoring code here ...");
 		}
 		
-		report.report("Thread work is done ... ");
+		report.report("Thread work is done ... ", ReportStatus.PASS);
 		//
 		//
 		//
-
 	}
 	
 	
@@ -70,7 +70,7 @@ class IxiaWork implements Runnable {
 	private void internalRun() throws Exception {
 		for (int  i = 0 ;i < 5 ;i++){
 			Thread.sleep(1000);
-			report.report("After loop number " + i);
+			report.report("After loop number " + i, ReportStatus.REGULAR);
 		}		
 	}
 	

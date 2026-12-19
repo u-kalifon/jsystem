@@ -12,9 +12,11 @@ import jsystem.framework.fixture.Fixture;
  *
  */
 public class MyBasicFixture extends Fixture {
+	@SuppressWarnings("deprecation")
 	public void setUp(){
 		report.report("MyBasicFixture setup");
 	}
+	@SuppressWarnings("deprecation")
 	public void tearDown(){
 		report.report("MyBasicFixture tearDown");
 	}

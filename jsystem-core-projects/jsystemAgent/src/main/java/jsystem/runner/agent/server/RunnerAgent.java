@@ -280,6 +280,7 @@ public class RunnerAgent extends  NotificationBroadcasterSupport implements Runn
 	 * see {@link RunnerEngine#run(String,String)}
 	 */	
 	@Override
+	@SuppressWarnings("deprecation")
 	public void run(String rootScenarioName, String id) throws Exception {
 		verifySUTFileIsSelected();
 		//make sure scenario name starts with scenarios folder prefix.
@@ -414,6 +415,7 @@ public class RunnerAgent extends  NotificationBroadcasterSupport implements Runn
 	 *    is not empty and that it points to a project that exists.<br>
 	 * 3. Making sure agent has an id.
 	 */
+	@SuppressWarnings("deprecation")
 	private void initAgentEnvironment() throws Exception {
 		
 		//initializing projects folders 

@@ -4,6 +4,7 @@
 package tests.jsystem.framework.scenario;
 
 import jsystem.framework.TestProperties;
+import jsystem.framework.report.Reporter.ReportStatus;
 import junit.framework.SystemTestCase;
 
 public class ParametersIncludeExcludeTest extends SystemTestCase {
@@ -17,9 +18,9 @@ public class ParametersIncludeExcludeTest extends SystemTestCase {
 	 */
 	@TestProperties(name = "check that NO parameters are visible")
 	public void testEmptyInclude(){
-		report.report("intParam = "+intParam);
-		report.report("stringParam = "+stringParam);
-		report.report("boolParam = "+boolParam);
+		report.report("intParam = "+intParam, ReportStatus.PASS);
+		report.report("stringParam = "+stringParam, ReportStatus.PASS);
+		report.report("boolParam = "+boolParam, ReportStatus.PASS);
 	}
 	
 	/**
@@ -28,9 +29,9 @@ public class ParametersIncludeExcludeTest extends SystemTestCase {
 	 */
 	@TestProperties(name = "check that ALL parameters are visible")
 	public void testEmptyExclude(){
-		report.report("intParam = "+intParam);
-		report.report("stringParam = "+stringParam);
-		report.report("boolParam = "+boolParam);
+		report.report("intParam = "+intParam, ReportStatus.PASS);
+		report.report("stringParam = "+stringParam, ReportStatus.PASS);
+		report.report("boolParam = "+boolParam, ReportStatus.PASS);
 	}
 	
 	/**
@@ -39,9 +40,9 @@ public class ParametersIncludeExcludeTest extends SystemTestCase {
 	 */
 	@TestProperties(name = "check that one parameter is visible")
 	public void testOneParamAndGibrish(){
-		report.report("intParam = "+intParam);
-		report.report("stringParam = "+stringParam);
-		report.report("boolParam = "+boolParam);
+		report.report("intParam = "+intParam, ReportStatus.PASS);
+		report.report("stringParam = "+stringParam, ReportStatus.PASS);
+		report.report("boolParam = "+boolParam, ReportStatus.PASS);
 	}
 	
 	/**
@@ -50,9 +51,9 @@ public class ParametersIncludeExcludeTest extends SystemTestCase {
 	 */
 	@TestProperties(name = "check that ALL parameters are visible")
 	public void testAllParamsInclude(){
-		report.report("intParam = "+intParam);
-		report.report("stringParam = "+stringParam);
-		report.report("boolParam = "+boolParam);
+		report.report("intParam = "+intParam, ReportStatus.PASS);
+		report.report("stringParam = "+stringParam, ReportStatus.PASS);
+		report.report("boolParam = "+boolParam, ReportStatus.PASS);
 	}
 
 	public boolean isBoolParam() {

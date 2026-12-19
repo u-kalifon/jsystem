@@ -4,6 +4,7 @@
 package tests.jsystem.utils;
 
 import junit.framework.SystemTestCase;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.utils.datasource.DataSource;
 
 public class DataSourceTests extends SystemTestCase {
@@ -19,28 +20,28 @@ public class DataSourceTests extends SystemTestCase {
 
 	public void testIncrement() throws Exception{
 		for (int i = 0; i < loopAmount; i++) {
-			report.report("" + increment.getInt());
+			report.report("" + increment.getInt(), ReportStatus.REGULAR);
 			increment.getNextValue();
 		}
 	}
 	
 	public void testDecrement() throws Exception{
 		for (int i = 0; i < loopAmount; i++) {
-			report.report("" + decrement.getInt());
+			report.report("" + decrement.getInt(), ReportStatus.REGULAR);
 			decrement.getNextValue();
 		}
 	}
 	
 	public void testRandom() throws Exception{
 		for (int i = 0; i < loopAmount; i++) {
-			report.report("" + random.getInt());
+			report.report("" + random.getInt(), ReportStatus.REGULAR);
 			random.getNextValue();
 		}
 	}
 	
 	public void testList() throws Exception{
 		for (int i = 0; i < loopAmount; i++) {
-			report.report("" + list.getInt());
+			report.report("" + list.getInt(), ReportStatus.REGULAR);
 			list.getNextValue();
 		}
 	}
@@ -48,7 +49,7 @@ public class DataSourceTests extends SystemTestCase {
 	
 	public void testFixed() throws Exception{
 		for (int i = 0; i < loopAmount; i++) {
-			report.report("" + fixed.getInt());
+			report.report("" + fixed.getInt(), ReportStatus.REGULAR);
 			fixed.getNextValue();
 		}
 	}

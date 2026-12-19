@@ -17,6 +17,7 @@ public class DeviceTest extends SystemTestCase {
 		device1 = (Device1)system.getSystemObject("device1");
 	}
 	
+	@SuppressWarnings("deprecation")
 	public void testDoNothing(){
 		report.report("get port id 0");
 		device1.port[0].getPortId();

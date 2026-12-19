@@ -43,10 +43,8 @@ public class RemoteAgentClientTest extends SystemTestCase {
 		this.agentHost = agentHost;
 	}
 	
+	@SuppressWarnings("deprecation")
 	public void testWaitForAgentToBeAvailable () throws Exception{
-		
-	
-		
 		System.out.println("The current project name is : " + agentSysObj.client.getCurrentProjectName());
 		report.report("The Current Agent ID " + agentSysObj.client.getId());
 		report.report("The Agent " + agentSysObj.client.getId() +" working on ver " + agentSysObj.client.getEngineVersion());

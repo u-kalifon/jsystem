@@ -487,8 +487,9 @@ public abstract class SystemObjectImpl extends AnalyzerImpl implements SystemObj
 
 	@Override
 	@IgnoreMethod
+	@SuppressWarnings("deprecation")
 	public void check() throws Exception {
-		report.report(name + ": Perform Check");
+		report.report("System object " + name + ": Perform Check");
 		setCheckStatus(SystemObject.CHECK_NOT_IMPL);
 	}
 

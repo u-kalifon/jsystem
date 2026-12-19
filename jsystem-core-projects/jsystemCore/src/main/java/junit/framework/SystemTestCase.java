@@ -298,15 +298,6 @@ public abstract class SystemTestCase extends TestCase implements SystemTest, UIE
 		return testCaseImpl.isPassAccordingToFlags();
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see junit.framework.SystemTest#sleep(long)
-	 */
-	public void sleep(long time) {
-		testCaseImpl.sleep(time);
-	}
-
 	public TestResult getTestResult() {
 		if (testCaseImpl != null) {
 			return testCaseImpl.testResult;
@@ -409,4 +400,12 @@ public abstract class SystemTestCase extends TestCase implements SystemTest, UIE
 		testCaseImpl.initFlags();
 	}
 
+	@Override
+	public void sleep(long time) {
+		try {
+			Thread.sleep(time);
+		} catch (InterruptedException ignore) {
+			
+		}
+	}
 }

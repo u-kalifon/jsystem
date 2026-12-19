@@ -11,6 +11,7 @@ import jsystem.framework.FrameworkOptions;
 import jsystem.framework.GeneralEnums.RunMode;
 import jsystem.framework.JSystemProperties;
 import jsystem.framework.report.ListenerstManager;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.DistributedExecutionHelper;
 import jsystem.framework.scenario.Scenario;
 import jsystem.framework.scenario.ScenariosManager;
@@ -150,7 +151,7 @@ public class ToggleDebugOptionAction extends IgnisAction {
 								}
 								if (engine.getConnectionState().equals(RunnerEngine.ConnectionState.connected)){
 									((JSystemAgentClient)engine).synchronizeProject(null,null,null, sutName, indices,JSystemProperties.getInstance().getPreferences());
-									ListenerstManager.getInstance().report("Updated " +engine.getId());
+									ListenerstManager.getInstance().report("Updated " +engine.getId(), ReportStatus.REGULAR);
 								}
 							}
 						}
@@ -172,7 +173,7 @@ public class ToggleDebugOptionAction extends IgnisAction {
 		}
 		@Override
 		public void notifyProgress(String message, int progress) {
-			ListenerstManager.getInstance().report(message);
+			ListenerstManager.getInstance().report(message, ReportStatus.REGULAR);
 		}
 	}
 

@@ -7,14 +7,18 @@ import junit.framework.Assert;
 import junit.framework.SystemTestCase4;
 import org.junit.Test;
 
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
+
 public class PublishTest extends SystemTestCase4 {
 	public PublishTest() {
 		super();
 	}
 	
+	@SuppressWarnings("deprecation")
 	private void testSendMail() throws Exception{
-		report.step("remove all messages from inbox that might have been sent before without being read properly");
-		report.step("Read old mails, "+getGmailMessages(-1).length +" Messages found");
+		report.report("remove all messages from inbox that might have been sent before without being read properly", ReportAttribute.BOLD);
+		report.report("Read old mails, "+getGmailMessages(-1).length +" Messages found", ReportAttribute.BOLD);
 		MailUtil mail = new MailUtil();
 		mail.setSsl(false);
 		mail.setSmtpHostName("localhost");
@@ -24,7 +28,7 @@ public class PublishTest extends SystemTestCase4 {
 		mail.setPassword("ignissoft");
 		mail.setSendTo("ignis2@localhost");
 		mail.sendMail("title", "this is a test mail");
-		report.step("wait for 10 seconds to let mail get to inbox");
+		report.report("wait for 10 seconds to let mail get to inbox", ReportAttribute.BOLD);
 		sleep(10000);
 	}
 	
@@ -34,6 +38,7 @@ public class PublishTest extends SystemTestCase4 {
 	 * @throws Exception
 	 */
 	@Test
+	@SuppressWarnings("deprecation")
 	public void checkMailArrived() throws Exception{
 		testSendMail();
 		boolean mailArrived = false;
@@ -44,7 +49,7 @@ public class PublishTest extends SystemTestCase4 {
 		mail.setPassword("ignissoft");
 		mail.setPopHost("localhost");
 		MailMessage[] messeges = mail.getMail();
-		report.report("number of messages extracted is "+messeges.length);
+		report.report("number of messages extracted is "+messeges.length, ReportAttribute.BOLD);
 		for (MailMessage message : messeges){
 			if("this is a test mail".equals(message.getContent()) && "title".equals(message.getSubject())){
 				mailArrived = true;
@@ -55,12 +60,13 @@ public class PublishTest extends SystemTestCase4 {
 			}
 		}
 		if(mailArrived == false){
-			report.report("mail wasn't found in inbox");
+			report.report("mail wasn't found in inbox", ReportStatus.FAIL);
 		}
-		report.step("Testing result of fetching the mail");
+		report.report("Testing result of fetching the mail", ReportAttribute.BOLD);
 		Assert.assertEquals(true, mailArrived);
 	}
 	
+	@SuppressWarnings("deprecation")
 	private MailMessage[] getGmailMessages(int amount) throws Exception{
 		MailUtil mail = new MailUtil();
 		mail.setUserName("ignis2");

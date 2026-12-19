@@ -280,7 +280,8 @@ public class ParametersManager {
 		currentTest.load();
 		currentTest.loadParametersAndValuesAndUpdateTestClass();		
 	}
-	 
+	
+	@SuppressWarnings("deprecation")
 	private static void retrieveTestParametersToEnvironment(SystemTest test) throws Exception {
 		if (StringUtils.isEmpty(test.getFullUUID())){
 			if (JSystemProperties.getInstance().isReporterVm()){
@@ -328,6 +329,7 @@ public class ParametersManager {
 	 * @return	the actual value
 	 * @throws Exception 
 	 */
+	@SuppressWarnings("deprecation")
 	public static Object replaceReferenceWithValue(Object value,ParameterType type) throws Exception{
 		if (type == ParameterType.REFERENCE){
 			throw new Exception("Reference to Reference is currently not supported!");

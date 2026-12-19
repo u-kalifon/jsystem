@@ -28,7 +28,7 @@ public interface Reporter extends InteractiveReporter{
 	public static final int WARNING = 2;
 
 	public enum ReportAttribute{
-		NONE, BOLD, LINK, HTML, STEP;
+		NONE, BOLD, LINK, HTML;
 	}
 	
 	public enum ReportStatus{
@@ -67,6 +67,7 @@ public interface Reporter extends InteractiveReporter{
 	 * @param message - Report message
 	 * @param attribute - Can hold one of the following values: REGULAR, BOLD, LINK, HTML
 	 */
+	@Deprecated
 	void report(String title, String message, ReportAttribute attribute);
 
 	/**
@@ -84,6 +85,7 @@ public interface Reporter extends InteractiveReporter{
 	 * @param title - Report title
 	 * @param attribute - Can hold one of the following values: REGULAR, BOLD, LINK, HTML
 	 */
+	@Deprecated
 	public void report(String title, ReportAttribute attribute);
 
 	/**
@@ -92,6 +94,7 @@ public interface Reporter extends InteractiveReporter{
 	 * @param title
 	 *            Report title.
 	 */
+	@Deprecated
 	void report(String title);
 
 	/**
@@ -102,19 +105,8 @@ public interface Reporter extends InteractiveReporter{
 	 * @param message
 	 *            Report message.
 	 */
+	@Deprecated
 	void report(String title, String message);
-
-	/**
-	 * Post a BOLD step report<br>
-	 * <B>Note: The step report is a special report that is used later on 
-	 *          for publishing to DB and Managerial analysis.<br>
-	 *          use it only for Actual test steps.<br>
-	 *          for regular bold messages use: <I>report.report("Your title",ReportAttribute.BOLD);</I></B>
-	 * 
-	 * @param stepDescription
-	 *            Step description.
-	 */
-	void step(String stepDescription);
 
 	/**
 	 * Post a test failure report.

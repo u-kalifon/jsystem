@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 
 import jsystem.framework.report.ListenerstManager;
+import jsystem.framework.report.Reporter.ReportStatus;
 
 /**
  * this class is a singleton that manage all the TestThreadGroup.<br>
@@ -50,7 +51,7 @@ public class TestThreadFactory {
 	 * @throws Exception
 	 */
 	public void joinAll(long timeout) throws Exception{
-		ListenerstManager.getInstance().report("Joining all running tests");
+		ListenerstManager.getInstance().report("TestThreadFactory.joinAll(): Joining all running tests", ReportStatus.REGULAR);
 		Iterator<TestThreadGroup> groupIter = groups.values().iterator();
 		while(groupIter.hasNext()){
 			groupIter.next().join(timeout);

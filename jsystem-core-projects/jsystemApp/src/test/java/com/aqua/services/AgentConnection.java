@@ -8,6 +8,7 @@ import java.io.IOException;
 
 import jsystem.framework.FrameworkOptions;
 import jsystem.framework.JSystemProperties;
+import jsystem.framework.report.Reporter.ReportAttribute;
 import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.system.SystemObjectImpl;
 import jsystem.treeui.client.RemoteAgentClient;
@@ -33,8 +34,9 @@ public class AgentConnection extends SystemObjectImpl {
 		super();
 	}
 
+	@SuppressWarnings("deprecation")
 	public void init() throws Exception {
-		report.step("In agent init method");
+		report.report("In agent init method", ReportAttribute.BOLD);
 		super.init();
 	}
 

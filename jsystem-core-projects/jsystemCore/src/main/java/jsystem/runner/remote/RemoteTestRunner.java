@@ -784,8 +784,26 @@ public class RemoteTestRunner extends DefaultReporterImpl implements ExtendTestL
 	}
 	
 	@Override
+	@Deprecated 
 	public void report(String title, String message) {
 		report(title, message, ReportStatus.REGULAR, ReportAttribute.NONE);
+	}
+
+	@Override
+	public void report(String title, Throwable t) {
+		String message = "";
+		if (t != null) {
+			String msg = t.getMessage();
+			String stackTrace = StringUtils.getStackTrace(t);
+			if (msg != null && !msg.isEmpty() && stackTrace != null && !stackTrace.isEmpty()) {
+				message = msg + "\n" + stackTrace;
+			} else if (stackTrace != null && !stackTrace.isEmpty()) {
+				message = stackTrace;
+			} else if (msg != null) {
+				message = msg;
+			}
+		}
+		report(title, message, ReportStatus.FAIL, ReportAttribute.NONE);
 	}
 	
 	@Override

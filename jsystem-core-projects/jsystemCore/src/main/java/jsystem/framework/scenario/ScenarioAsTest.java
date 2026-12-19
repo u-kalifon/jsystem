@@ -25,5 +25,4 @@ public class ScenarioAsTest extends SystemTestCase {
 	public void setCurrentRunnerTest(Test test) {
 		currentRunnerTest = ScenariosManager.getInstance().getCurrentScenario().findRunnerTest(test);
 	}
-
 }

@@ -21,6 +21,7 @@ import jsystem.framework.TestProperties;
 import jsystem.framework.common.CommonResources;
 import jsystem.framework.report.JSystemListeners;
 import jsystem.framework.report.ListenerstManager;
+import jsystem.framework.report.Reporter.ReportAttribute;
 import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.Parameter;
 import jsystem.runner.agent.publisher.PublisherException;
@@ -187,8 +188,9 @@ public class PublishTest extends SystemTestCase4 {
 	 */
 	@Test
 	@TestProperties(name = "Send notification. type = ${ActionType}")
+	@SuppressWarnings("deprecation")
 	public void publish() throws Exception {
-		report.step("Notifying...");
+		report.report("Notifying...", ReportAttribute.BOLD);
 		final Map<String, String> executionPropertiesMap = parseExecutionProperties();
 		// Just to make sure that all information is written to the reports
 		ListenerstManager.getInstance().flushReporters();
@@ -392,13 +394,30 @@ public class PublishTest extends SystemTestCase4 {
 		try {
 			String[] keyValueArr = executionPropertiesStr.split(";");
 			for (String keyValue : keyValueArr) {
-				String key = keyValue.split("=")[0];
-				String value = keyValue.split("=")[1];
+				int equalsIndex = keyValue.indexOf('=');
+				if (equalsIndex < 0) {
+					report.report("improperly formatted key-value pair in properties string: " + keyValue, ReportStatus.FAIL);
+					continue;
+				}
+
+				String key = keyValue.substring(0, equalsIndex).trim();
+				String value = keyValue.substring(equalsIndex + 1).trim();
+
+				if (key.isEmpty()) {
+					report.report("empty key in properties string for pair: " + keyValue, ReportStatus.FAIL);
+					continue;
+				}
+				if (value.isEmpty()) {
+					report.report("empty value in properties string for key '" + key + "' in pair: " + keyValue, ReportStatus.FAIL);
+					continue;
+				}
+
 				executionPropertiesMap.put(key, value);
 			}
 
 		} catch (Throwable e) {
-			report.report("Problem parsing execution properties");
+			report.report("Problem parsing execution properties string: " + executionPropertiesStr, ReportStatus.FAIL);
+			report.report(e.getMessage(), e);
 		}
 		return executionPropertiesMap;
 	}

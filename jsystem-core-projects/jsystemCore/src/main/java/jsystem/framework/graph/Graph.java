@@ -269,6 +269,7 @@ public class Graph {
 	 *            the "Reporter" object as declared in the tests
 	 * @throws Exception
 	 */
+	@SuppressWarnings("deprecation")
 	public void show(Reporter reporter) throws Exception {
 		XYSeriesCollection dataset = new XYSeriesCollection();
 		Iterator<XYSeries> iter = series.values().iterator();

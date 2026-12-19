@@ -14,6 +14,7 @@ import jsystem.utils.beans.MethodElement;
 import junit.framework.SystemTestCase;
 
 public class SystemObjectOperation extends SystemTestCase {
+	@SuppressWarnings("deprecation")
 	public void testExecuteOperation() throws Exception{
 		String methodName = System.getProperty(RunningProperties.SYSTEM_OBJECT_OPERATION +".method");
 		String[] paramNames = System.getProperty(RunningProperties.SYSTEM_OBJECT_OPERATION +".params").split(";");

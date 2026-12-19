@@ -17,7 +17,6 @@ import jsystem.framework.FrameworkOptions;
 import jsystem.framework.JSystemProperties;
 import jsystem.framework.common.CommonResources;
 import jsystem.utils.FileUtils;
-import jsystem.utils.StringUtils;
 import junit.framework.JSystemJUnit4ClassRunner;
 import junit.framework.SystemTest;
 import junit.framework.Test;
@@ -53,28 +52,28 @@ public abstract class DefaultReporterImpl implements Reporter {
 		report(title, null, status);
 	}
 
+	@Deprecated
+	@Override
 	public void report(String title) {
 		report(title, ReportStatus.REGULAR);
 	}
 
-	public void step(String stepDescription) {
-		report(stepDescription, null, ReportStatus.PASS, ReportAttribute.STEP);
-	}
-
-	public void report(String title, Throwable t) {
-		report(title, StringUtils.getStackTrace(t), ReportStatus.FAIL);
-	}
-
+	@Deprecated
+	@Override
 	public void addLink(String title, String link) {		
 		report(title, link, ReportStatus.REGULAR, ReportAttribute.LINK);
 	}
 
+	@Deprecated
+	@Override
 	public void report(String title, ReportAttribute attribute){
-		report(title,null, ReportStatus.PASS, attribute);
+		report(title,null, ReportStatus.REGULAR, attribute);
 	}
 	
+	@Deprecated
+	@Override
 	public void report(String title, String message, ReportAttribute attribute){
-		report(title,message, ReportStatus.PASS, attribute);
+		report(title,message, ReportStatus.REGULAR, attribute);
 	}
 	
 	public boolean isFailToPass() {
@@ -217,8 +216,6 @@ public abstract class DefaultReporterImpl implements Reporter {
 				attribute = ReportAttribute.HTML;
 			if (report.isLink())
 				attribute = ReportAttribute.LINK;
-			if (report.isStep())
-				attribute = ReportAttribute.STEP;
 			report(report.getTitle(), report.getMessage(), status, attribute);
 		}		
 	}

@@ -194,6 +194,7 @@ public class AgentClientListenersManager implements JSystemListeners,Notificatio
 		return false;
 	}
 
+	@Deprecated 
 	public void report(String title) {
 		invokeMethod("report", new Object[]{title}, new Class[]{String.class});
 	}
@@ -202,6 +203,7 @@ public class AgentClientListenersManager implements JSystemListeners,Notificatio
 		invokeMethod("report",new Object[]{title,t}, new Class[]{String.class, Throwable.class});
 	}
 	
+	@Deprecated 
 	public void report(String title, ReportAttribute attribute) {
 		invokeMethod("report", new Object[]{title, attribute}, new Class[]{String.class, ReportAttribute.class});
 	}
@@ -210,10 +212,12 @@ public class AgentClientListenersManager implements JSystemListeners,Notificatio
 		invokeMethod("report", new Object[]{title, status}, new Class[]{String.class, ReportStatus.class});
 	}
 	
+	@Deprecated 
 	public void report(String title, String message) {
 		invokeMethod("report", new Object[]{title, message}, new Class[]{String.class, String.class});
 	}
 	
+	@Deprecated 
 	public void report(String title, String message, ReportAttribute attribute) {
 		invokeMethod("report", new Object[]{title, message, attribute}, new Class[]{String.class, String.class, ReportAttribute.class});
 	}

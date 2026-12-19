@@ -195,6 +195,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 	 * @see RunnerStatePersistencyManager
 	 */
 	@Override
+	@SuppressWarnings("deprecation")
 	public void saveState(Test test) throws Exception {
 		endTest(test);
 		FileOutputStream fos = null;
@@ -203,7 +204,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 			serializeReporters(fos);
 			RunnerStatePersistencyManager.getInstance().setRunOnStart(true);
 			RunnerStatePersistencyManager.getInstance().setLoadReporters(true);
-			step("Agent is about to restart");
+			report("Agent is about to restart", ReportAttribute.BOLD);
 		} catch (Exception e) {
 			log.warn("Failed saving reporters state" + e.getMessage());
 		} finally {
@@ -495,7 +496,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 			RunnerTest runnerTest = ScenarioHelpers.getRunnerTest(test);
 			if (runnerTest.isPassAssumingFlags()) {
 				// Test Failed as expected - report success
-				step("Negative test - Test failed as expected");
+				report("Negative test - Test failed as expected", null, ReportStatus.PASS, ReportAttribute.BOLD);
 				if (!runnerTest.isWarning()) {
 					// warning should not change to pass (support for known
 					// issue tests)
@@ -503,7 +504,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				}
 			} else if (!runnerTest.isError()) {
 				// Test passed but should have failed - report error
-				report(CommonResources.NEGATIVE_TEST_STRING, ReportStatus.FAIL);
+				report(CommonResources.NEGATIVE_TEST_STRING, null, ReportStatus.FAIL, ReportAttribute.BOLD);
 				runnerTest.setStatus(RunnerTest.STAT_FAIL);
 			}
 		}
@@ -1033,6 +1034,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 	}
 
 	@Override
+	@Deprecated
 	public synchronized void report(String title, String message) {
 		report(title, message, ReportStatus.REGULAR, ReportAttribute.NONE);
 	}
@@ -1043,7 +1045,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 			return;
 		}
 
-		if (buffering && attribute != null && attribute != ReportAttribute.STEP) {
+		if (buffering && attribute != null) {
 			if (reportsBuffer == null) {
 				reportsBuffer = new ArrayList<ReportElement>();
 			}
@@ -1053,7 +1055,6 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 			newReportElementInstance.setStatus(reportStatus == ReportStatus.PASS ? Reporter.PASS : Reporter.FAIL);
 			newReportElementInstance.setBold(attribute == ReportAttribute.BOLD);
 			newReportElementInstance.setHtml(attribute == ReportAttribute.HTML);
-			newReportElementInstance.setStep(attribute == ReportAttribute.STEP);
 			newReportElementInstance.setLink(attribute == ReportAttribute.LINK);
 			newReportElementInstance.setOriginator(Thread.currentThread().getName());
 			newReportElementInstance.setTime(System.currentTimeMillis());
@@ -1134,11 +1135,6 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 						log.error("Fail to report", ex);
 					}
 				}
-			}
-		} else if (attribute == ReportAttribute.STEP) {
-			report(title, null, ReportStatus.PASS, ReportAttribute.BOLD);
-			if (currentTest != null && currentTest instanceof SystemTest) {
-				((SystemTest) currentTest).addExecutedSteps(title);
 			}
 		} else {
 			for (int i = 0; i < listeners.size(); i++) {
@@ -1415,6 +1411,11 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				}
 			}
 		}
+	}
+
+	@Override
+	public void report(String title, Throwable error) {
+		report(error.getClass().getSimpleName(), StringUtils.getStackTrace(error), ReportStatus.FAIL, ReportAttribute.NONE);
 	}
 }
 

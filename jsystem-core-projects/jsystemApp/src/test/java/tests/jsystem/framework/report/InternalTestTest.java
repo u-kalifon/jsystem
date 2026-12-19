@@ -3,19 +3,21 @@
  */
 package tests.jsystem.framework.report;
 
+import jsystem.framework.report.Reporter.ReportAttribute;
 import junit.framework.SystemTestCase;
 
 public class InternalTestTest extends SystemTestCase {
 
+	@SuppressWarnings("deprecation")
 	public void testBasic(){
 		report.startReport("myInternalTest", null);
-		report.step("Steps in myInternalTest");
+		report.report("Steps in myInternalTest", ReportAttribute.BOLD);
 		report.endReport();
 		report.startReport("myInternalTest2", null);
-		report.step("Steps in myInternalTest2");
+		report.report("Steps in myInternalTest2", ReportAttribute.BOLD);
 		report.endReport();
 		report.startReport("myInternalTest3", null);
-		report.step("Steps in myInternalTest3");
+		report.report("Steps in myInternalTest3", ReportAttribute.BOLD);
 		//report.report("xxx","yyy", false);
 		report.endReport();
 	}

@@ -13,6 +13,7 @@ import junit.framework.SystemTestCase;
  *
  */
 public class ReportTest extends SystemTestCase {
+	@SuppressWarnings("deprecation")
 	public void testReport(){
 		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
 		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
@@ -35,6 +36,8 @@ public class ReportTest extends SystemTestCase {
 		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
 		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
 	}
+
+	@SuppressWarnings("deprecation")
 	public void testReport2(){
 		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");
 		report.report("kds; lksj l;kj al;kj l;asdfj ;klsdjf ;klsdfj klsd", " dsl;f kaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,sd alk ; sdflaj");

@@ -16,6 +16,7 @@ import java.util.regex.Pattern;
 
 import jsystem.framework.JSystemProperties;
 import jsystem.framework.common.CommonResources;
+import jsystem.framework.report.Reporter.ReportAttribute;
 import jsystem.framework.scenario.Parameter;
 import jsystem.framework.scenario.Parameter.ParameterType;
 import jsystem.framework.scripts.ScriptExecutor;
@@ -61,6 +62,7 @@ public class AntScriptExecutor extends ScriptExecutor {
 	}
 
 	@Override
+	@SuppressWarnings("deprecation")
 	protected void startExecute() throws Throwable {
 		report.report("Exexute script: " + scriptName +", target: " + target);
 		/*
@@ -146,11 +148,13 @@ public class AntScriptExecutor extends ScriptExecutor {
 			return;
 		}
 	}
+
+	@SuppressWarnings("deprecation")
 	protected void processStdOutLine(String line) {
 		if(line != null){
 			int stepIndex = line.indexOf("step:");
 			if(stepIndex >= 0){
-				report.step(line.substring(stepIndex + 5).trim());
+				report.report(line.substring(stepIndex + 5).trim(), ReportAttribute.BOLD);
 			} else {
 				report.report(line);
 			}

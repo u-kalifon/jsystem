@@ -371,6 +371,7 @@ public class JSystemAgentClient extends SystemObjectImpl implements RunnerEngine
 		this.notifier = notifier;
 	}
 
+	@SuppressWarnings("deprecation")
 	protected void sendProgressMessage(String message, int progress) {
 		if (notifier != null) {
 			// If foreground mode - send report to pop-up message

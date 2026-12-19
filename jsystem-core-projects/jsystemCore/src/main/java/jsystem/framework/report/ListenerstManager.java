@@ -485,8 +485,26 @@ public class ListenerstManager extends DefaultReporterImpl implements
 	}
 
 	@Override
+	@Deprecated 
 	public synchronized void report(String title, String message) {
 		report(title, message, ReportStatus.REGULAR, ReportAttribute.NONE);
+	}
+
+	@Override
+	public void report(String title, Throwable t) {
+		String message = "";
+		if (t != null) {
+			String msg = t.getMessage();
+			String stackTrace = StringUtils.getStackTrace(t);
+			if (msg != null && !msg.isEmpty() && stackTrace != null && !stackTrace.isEmpty()) {
+				message = msg + "\n" + stackTrace;
+			} else if (stackTrace != null && !stackTrace.isEmpty()) {
+				message = stackTrace;
+			} else if (msg != null) {
+				message = msg;
+			}
+		}
+		report(title, message, ReportStatus.FAIL, ReportAttribute.NONE);
 	}
 
 	@Override
@@ -509,7 +527,6 @@ public class ListenerstManager extends DefaultReporterImpl implements
 			currentReportElement.setStatus(status);
 			currentReportElement.setBold(reportAttribute == ReportAttribute.BOLD);
 			currentReportElement.setHtml(reportAttribute == ReportAttribute.HTML);
-			currentReportElement.setStep(reportAttribute == ReportAttribute.STEP);
 			currentReportElement.setLink(reportAttribute == ReportAttribute.LINK);
 			currentReportElement
 					.setOriginator(Thread.currentThread().getName());
@@ -528,12 +545,6 @@ public class ListenerstManager extends DefaultReporterImpl implements
 			if (systemTest != null) {
 				systemTest.setPass(false);
 				systemTest.addFailCause(title);
-			}
-		}
-		
-		if (reportAttribute == ReportAttribute.STEP) {
-			if (systemTest != null) {
-				systemTest.addExecutedSteps(title);
 			}
 		}
 	}

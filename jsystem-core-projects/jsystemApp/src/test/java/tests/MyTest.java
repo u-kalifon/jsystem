@@ -30,7 +30,7 @@ public class MyTest extends SystemTestCase implements DIR {
 				report.report("this one failed", ReportStatus.FAIL);
 			}
 			Thread.sleep(1000);
-			report.report("Hello");
+			report.report("Hello", ReportStatus.PASS);
 			report.endReport();
 		}
 	}
@@ -63,7 +63,7 @@ public class MyTest extends SystemTestCase implements DIR {
 	}
 
 	public void testSteps() {
-		report.report("!DOCTYPE HTML<h2>my big message</h2>");
+		report.report("!DOCTYPE HTML<h2>my big message</h2>", ReportStatus.PASS);
 	}
 	
 	public void testRandomTest() throws Exception{
@@ -81,7 +81,7 @@ public class MyTest extends SystemTestCase implements DIR {
 	}
 	
 	public void testUnicode(){
-		report.report("hello world ����", "��� ���");
+		report.report("hello world ����", "��� ���", ReportStatus.PASS);
 	}
 	
 }

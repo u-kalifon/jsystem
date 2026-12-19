@@ -15,6 +15,7 @@ import jsystem.framework.JSystemProperties;
 import jsystem.framework.common.CommonResources;
 import jsystem.framework.report.ListenerstManager;
 import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportAttribute;
 import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.utils.Encryptor;
 import jsystem.utils.MailUtil;
@@ -47,6 +48,7 @@ public class MailSender {
 	 * @param responseMsg2
 	 * @throws Exception
 	 */
+	@SuppressWarnings("deprecation")
 	public void sendMail(String filesToAttach, boolean isPublished) throws Exception {
 
 		if (!isMailFrameworkOptionsDefined()) {
@@ -80,7 +82,7 @@ public class MailSender {
 		report.report("Smtp port is " + smtpPort);
 		mail.setUserName(user);
 		report.report("User name is " + user);
-		report.step("Sending mail to " + sendTo);
+		report.report("Sending mail to " + sendTo, ReportAttribute.BOLD);
 		messageHeader = messageHeader == null ? "" : messageHeader;
 		report.report("Message header is " + messageHeader);
 		if (!StringUtils.isEmpty(password)) {

@@ -972,8 +972,8 @@ public class SimpleHtmlReporter implements ExtendLevelTestReporter, ExtendTestLi
 	}
 
 	public void report(String title, final String message, Status status, ReportAttribute attribute) {
-		if (attribute == ReportAttribute.BOLD || attribute == ReportAttribute.STEP) {
-			// we support "bold" and "step" by converting it to html
+		if (attribute == ReportAttribute.BOLD) {
+			// we support "bold" by converting it to html
 			title = "<b>" + StringEscapeUtils.escapeHtml4(title) + "</b>";
 			attribute = ReportAttribute.HTML;
 		}

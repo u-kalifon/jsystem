@@ -158,6 +158,7 @@ public class MailUtil extends SystemObjectImpl{
 	 * @param msgContent	the msg content
 	 * @throws Exception
 	 */
+	@SuppressWarnings("deprecation")
 	public void sendMail(String title,String msgContent) throws Exception {
 
 		Properties props = new Properties();

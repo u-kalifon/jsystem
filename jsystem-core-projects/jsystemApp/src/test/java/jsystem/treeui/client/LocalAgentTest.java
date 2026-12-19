@@ -43,12 +43,9 @@ public class LocalAgentTest extends SystemTestCase {
 	}
 
 	public void setUp() throws Exception {
-	
-		
 		sWorkspace  = JSystemProperties.getCurrentTestsPath();
 		sScenario = "scenarios/default";
 		agentSysObj = (AgentConnection) system.getSystemObject("AgentConnection");
-
 	}
 
 	/**
@@ -68,11 +65,10 @@ public class LocalAgentTest extends SystemTestCase {
 		client.run(RemoteAgentClient.SyncOptions.no);
 
 		if (checkIfFileExists(agentSysObj.getAgentDir() + "MyFile.txt") == true) {
-			report.report("Agent was run and verified");
+			report.report("Agent was run and verified", ReportStatus.PASS);
 		} else {
 			report.report("Error: Agent was not run and verified", ReportStatus.FAIL);
-		}
-		
+		}	
 	}
 
 	/**
@@ -80,14 +76,13 @@ public class LocalAgentTest extends SystemTestCase {
 	 */
 	
 	public void testSwitchAScenario() throws Exception {
-
 		agentSysObj.workspaceSettings(agentSysObj.getAgentAutomationRemoteDir()
 				+ "jsystemApp/resources/jsystemAgentPorject/classes",
 				"scenarios/agentScenario", client);
 
 		client.run(RemoteAgentClient.SyncOptions.no);
 		if (checkIfFileExists(agentSysObj.getAgentDir() + "MyFile2.txt")) {
-			report.report("Agent was refreshed");
+			report.report("Agent was refreshed", ReportStatus.PASS);
 		} else {
 			report.report("Agent was not refreshed", ReportStatus.FAIL);
 		}
@@ -129,16 +124,14 @@ public class LocalAgentTest extends SystemTestCase {
 		}
 			
 		if (j==5){
-			report.report("Test was repeat and verified");
+			report.report("Test was repeat and verified", ReportStatus.PASS);
 		}
 		else {
 			report.report("Error: Test was not repeat and verified", ReportStatus.FAIL);
 		}
-
 		
 		// after 65 sec
 		client.enableRepeat(false);
-
 	}
 
 	/**
@@ -177,7 +170,7 @@ public class LocalAgentTest extends SystemTestCase {
 		}
 
 		if (fileDate[1].compareTo(fileDate[0]) == 0) {
-			report.report("Test was repeated");
+			report.report("Test was repeated", ReportStatus.PASS);
 
 		} else {
 			report.report("Fail: Test was not repeat", ReportStatus.FAIL);
@@ -216,9 +209,8 @@ public class LocalAgentTest extends SystemTestCase {
 				Date date = new Date(f.lastModified());
 				fileDate[i] = date.toString();
 			} else {
-				report.report("Error: Endless Loop doesn't work");
+				report.report("Error: Endless Loop doesn't work", ReportStatus.FAIL);
 			}
-
 		}
 
 		boolean bRepeat = true;
@@ -233,7 +225,7 @@ public class LocalAgentTest extends SystemTestCase {
 		}
 
 		if (bRepeat) {
-			report.report("Endless loop works correctly");
+			report.report("Endless loop works correctly", ReportStatus.PASS);
 		}
 		// In the end
 		client.enableRepeat(false);
@@ -258,7 +250,7 @@ public class LocalAgentTest extends SystemTestCase {
 				|| url.toString().compareTo(
 						"http://" + agentSysObj.getAgentHost().split(":")[0]
 								+ ":8383/log/current/index.html") == 0) {
-			report.report("Log URL is ok");
+			report.report("Log URL is ok", ReportStatus.PASS);
 		} else {
 			report.report("Log URL is bad", ReportStatus.FAIL);
 		}
@@ -282,7 +274,7 @@ public class LocalAgentTest extends SystemTestCase {
 		sleep(2);
 		if (checkIfFileExists(agentSysObj.getAgentDir()
 				+ "jsystemApp/log/current/test_1") == false) {
-			report.report("InitReporters was verified");
+			report.report("InitReporters was verified", ReportStatus.PASS);
 		} else {
 			report.report("Error: InitReporters was not verified", ReportStatus.FAIL);
 		}
@@ -313,7 +305,7 @@ public class LocalAgentTest extends SystemTestCase {
 		sleep(13000);
 
 		if (checkIfFileExists(agentSysObj.getAgentDir() + "MyFile.txt") == false) {
-			report.report("Agent was paused and verified");
+			report.report("Agent was paused and verified", ReportStatus.PASS);
 		} else {
 			report.report("Error: Agent was not paused and verified", ReportStatus.FAIL);
 		}
@@ -342,7 +334,7 @@ public class LocalAgentTest extends SystemTestCase {
 		client.gracefulStop();
 
 		if (checkIfFileExists(agentSysObj.getAgentDir() + "MyFile.txt") == false) {
-			report.report("Agent was stopped and verified");
+			report.report("Agent was stopped and verified", ReportStatus.PASS);
 		} else {
 			report.report("Error: Agent was not stopped", ReportStatus.FAIL);
 		}
@@ -350,7 +342,7 @@ public class LocalAgentTest extends SystemTestCase {
 		GrepLog grepLog = new GrepLog();
 		if (grepLog.grep(new File(agentSysObj.getAgentDir() + "jsystem0.log"),
 				"sent graceful stop message")) {
-			report.report("Graceful stop works correctly");
+			report.report("Graceful stop works correctly", ReportStatus.PASS);
 		} else {
 			report.report("Graceful stop doesn't work", ReportStatus.FAIL);
 		}
@@ -377,7 +369,7 @@ public class LocalAgentTest extends SystemTestCase {
 		client.stop();
 
 		if (checkIfFileExists(agentSysObj.getAgentDir() + "MyFile.txt") == false) {
-			report.report("Agent was stopped and verified");
+			report.report("Agent was stopped and verified", ReportStatus.PASS);
 		} else {
 			report.report("Error: Agent was not stopped", ReportStatus.FAIL);
 		}
@@ -406,7 +398,7 @@ public class LocalAgentTest extends SystemTestCase {
 		sleep(13000);
 
 		if (checkIfFileExists(agentSysObj.getAgentDir() + "MyFile.txt") == true) {
-			report.report("Agent was resume and verified");
+			report.report("Agent was resume and verified", ReportStatus.PASS);
 		} else {
 			report.report("Error: Agent was not resume and verified", ReportStatus.FAIL);
 		}
@@ -436,12 +428,13 @@ public class LocalAgentTest extends SystemTestCase {
 		sleep(11000);
 
 		if (checkIfFileExists(agentSysObj.getAgentDir() + "MyFile.txt") == true) {
-			report.report("Set Active Scenario verified");
+			report.report("Set Active Scenario verified", ReportStatus.PASS);
 		} else {
 			report.report("Error: Set Active Scenario was not verified", ReportStatus.FAIL);
 		}
 	}
 
+	@SuppressWarnings("deprecation")
 	public boolean checkIfFileExists(String fileFullPath) {
 		File checkFile;
 
@@ -457,6 +450,7 @@ public class LocalAgentTest extends SystemTestCase {
 
 	}
 
+	@SuppressWarnings("deprecation")
 	public boolean emptyFile(String fileFullPath) throws Exception {
 		File file;
 		Writer output = null;
@@ -471,6 +465,7 @@ public class LocalAgentTest extends SystemTestCase {
 		return false;
 	}
 
+	@SuppressWarnings("deprecation")
 	public boolean deleteFile(String fileFullPath) {
 		File file;
 

@@ -25,6 +25,6 @@ public class FailToPassTest extends SystemTestCase {
 		report.report("this report originaly warn", " ",ReportStatus.WARNING);
 		report.report("this report originaly warn", " ",ReportStatus.WARNING);
 		
-		report.report(report.getCurrentTestFolder());
+		report.report(report.getCurrentTestFolder(), ReportStatus.REGULAR);
 	}
 }
