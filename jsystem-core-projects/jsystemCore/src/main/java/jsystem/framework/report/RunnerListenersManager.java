@@ -195,7 +195,6 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 	 * @see RunnerStatePersistencyManager
 	 */
 	@Override
-	@SuppressWarnings("deprecation")
 	public void saveState(Test test) throws Exception {
 		endTest(test);
 		FileOutputStream fos = null;
@@ -212,7 +211,6 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				fos.close();
 			} catch (Exception e) {
 			}
-			;
 		}
 	}
 
@@ -1034,7 +1032,6 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 	}
 
 	@Override
-	@Deprecated
 	public synchronized void report(String title, String message) {
 		report(title, message, ReportStatus.REGULAR, ReportAttribute.NONE);
 	}

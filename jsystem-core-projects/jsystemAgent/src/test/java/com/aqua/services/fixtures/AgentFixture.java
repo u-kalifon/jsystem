@@ -26,7 +26,6 @@ public class AgentFixture extends Fixture {
 	/**
 	 * Start and upload the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void setUp() throws Exception {
 		report.report("Fixture set up", ReportAttribute.BOLD);
 		agentConnection = (AgentConnection)system.getSystemObject("AgentConnection");

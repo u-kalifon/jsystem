@@ -47,7 +47,7 @@ public class AgentConnection extends SystemObjectImpl {
 		super();
 	}
 
-	@SuppressWarnings("deprecation")
+	@Override
 	public void init() throws Exception {
 		report.report("In agent init method", ReportAttribute.BOLD);
 		super.init();
@@ -60,7 +60,7 @@ public class AgentConnection extends SystemObjectImpl {
 		File f6 = new File(f5.getParent());
 		String projectDir = FileUtils.replaceSeparator(f6.getAbsolutePath());
 		String agentDir = FileUtils.replaceSeparator(f.getAbsolutePath());
-		String runnerDir = FileUtils.replaceSeparator(System.getProperty("user.dir"));
+		String runnerDir = FileUtils.replaceSeparator(System.getProperty("user.dir"));  // HIDES A FIELD DECLARED IN LINE 42
 		String runnerDirFromSut = sut.getValue("/sut/AgentConnection/runnerDir/text()");
 		RunProperties.getInstance().setRunProperty("agentDir", agentDir);
 		if (! runnerDirFromSut.equals(" ")) {
@@ -77,7 +77,6 @@ public class AgentConnection extends SystemObjectImpl {
 	/**
 	 * Starts the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void startAgent() throws Exception {
 		String agentDir = RunProperties.getInstance().getRunProperty("agentDir");
 		File f = new File(agentDir + runAgent);
@@ -111,7 +110,6 @@ public class AgentConnection extends SystemObjectImpl {
 		initClient();
 	}
 	
-	@SuppressWarnings("deprecation")
 	public boolean stopAgent() throws Exception {
 		if (agentProcess != null){
 			agentProcess.destroy();
@@ -130,14 +128,15 @@ public class AgentConnection extends SystemObjectImpl {
 		}
 		return false;
 	}
+	
 	public void initClient() throws Exception {
 		client = new JSystemAgentClient(getAgentHost());
 		client.init();		
 	}
+
 	/**
 	 * Create a directory
 	 */
-
 	public boolean createDirectory(File dstDir) throws IOException {
 		if (!dstDir.exists()) {
 			dstDir.mkdir();
@@ -161,7 +160,6 @@ public class AgentConnection extends SystemObjectImpl {
 		jsystem.setPreference(FrameworkOptions.TESTS_CLASS_FOLDER, sWorkspace);
 	}
 
-	@SuppressWarnings("deprecation")
 	public boolean emptyFile(String fileFullPath) throws Exception {
 		File checkFile = new File(fileFullPath);
 		Writer output = null;
@@ -186,7 +184,6 @@ public class AgentConnection extends SystemObjectImpl {
 		return true;
 	}
 
-	@SuppressWarnings("deprecation")
 	public boolean deleteDirectory(File path) {
         if (path.exists()) {
         	if (path.isDirectory()){
@@ -204,7 +201,6 @@ public class AgentConnection extends SystemObjectImpl {
         return true;
     }
 
-	@SuppressWarnings("deprecation")
 	public void createAgentDir() throws Exception {
 
 		// setup of agentDir and runnerDir
@@ -296,7 +292,6 @@ public class AgentConnection extends SystemObjectImpl {
 		this.runnerDir = runnerDir;
 	}
 
-	@SuppressWarnings("deprecation")
 	private void deleteUnecessaryFiles(String dirName){
 		File dir = new File(dirName);
 		File[] files = dir.listFiles(new FilenameFilter(){

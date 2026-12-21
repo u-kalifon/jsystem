@@ -21,7 +21,6 @@ public class SystemManagerImplTests extends SystemTestCase {
 	 * The test is testing the method getAllObjects in  
 	 * jsystem.framework.system.SystemManagerImpl class.
 	 */
-	@SuppressWarnings("deprecation")
 	public void testGetAllObjects(){
 		SutFactory.getInstance().setSut("xml4Test2.xml");
 		

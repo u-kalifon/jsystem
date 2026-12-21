@@ -485,7 +485,6 @@ public class ListenerstManager extends DefaultReporterImpl implements
 	}
 
 	@Override
-	@Deprecated 
 	public synchronized void report(String title, String message) {
 		report(title, message, ReportStatus.REGULAR, ReportAttribute.NONE);
 	}

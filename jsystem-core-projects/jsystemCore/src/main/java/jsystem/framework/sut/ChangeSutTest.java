@@ -23,7 +23,6 @@ public class ChangeSutTest extends SystemTestCase {
 	 * Change the SUT file the next tests in the scenario will be using.
 	 * 
 	 */
-	@SuppressWarnings("deprecation")
 	public void changeSut() throws Exception {
 		report.report("Change SUT: Close all SystemObjects");
 		SystemManagerImpl.getInstance().closeAllObjects();

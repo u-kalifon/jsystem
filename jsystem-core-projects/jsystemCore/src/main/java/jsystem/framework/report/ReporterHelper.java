@@ -119,7 +119,6 @@ public class ReporterHelper {
 	 * @param title	the link title
 	 * @param url	the url to point to
 	 */
-	@SuppressWarnings("deprecation")
 	public static void addLinkToExternalLocation(Reporter reporter,String title, String url){
 		if (url.startsWith("www.")){
 			url = "http://"+url;

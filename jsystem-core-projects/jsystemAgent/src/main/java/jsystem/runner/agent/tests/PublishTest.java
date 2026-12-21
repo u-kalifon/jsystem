@@ -188,7 +188,6 @@ public class PublishTest extends SystemTestCase4 {
 	 */
 	@Test
 	@TestProperties(name = "Send notification. type = ${ActionType}")
-	@SuppressWarnings("deprecation")
 	public void publish() throws Exception {
 		report.report("Notifying...", ReportAttribute.BOLD);
 		final Map<String, String> executionPropertiesMap = parseExecutionProperties();

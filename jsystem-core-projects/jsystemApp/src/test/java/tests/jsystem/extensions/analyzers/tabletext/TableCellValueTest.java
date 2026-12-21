@@ -50,7 +50,6 @@ public class TableCellValueTest extends SystemTestCase{
     }
     
     //In order to run this test right, temporarily erase 'interface' key header
-    @SuppressWarnings("deprecation")
     public void testTableCellValueWithHeaderIndex() throws Exception{
     	report.report("table cell value test without key header (only index)", ReportAttribute.BOLD);
         TableCellValue tableCellValue = new TableCellValue(0, "0/1", "Filtering", "Disable", true);

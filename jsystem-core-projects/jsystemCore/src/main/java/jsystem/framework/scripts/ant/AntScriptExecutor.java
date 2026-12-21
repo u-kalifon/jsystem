@@ -62,9 +62,8 @@ public class AntScriptExecutor extends ScriptExecutor {
 	}
 
 	@Override
-	@SuppressWarnings("deprecation")
 	protected void startExecute() throws Throwable {
-		report.report("Exexute script: " + scriptName +", target: " + target);
+		report.report("Exexute script: " + scriptName + ", target: " + target);
 		/*
 		 * Check that the file exist
 		 */
@@ -149,7 +148,6 @@ public class AntScriptExecutor extends ScriptExecutor {
 		}
 	}
 
-	@SuppressWarnings("deprecation")
 	protected void processStdOutLine(String line) {
 		if(line != null){
 			int stepIndex = line.indexOf("step:");

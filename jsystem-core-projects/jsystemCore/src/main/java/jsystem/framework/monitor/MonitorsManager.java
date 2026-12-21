@@ -45,7 +45,6 @@ public class MonitorsManager implements TestListener {
 	 * 
 	 * @param monitor
 	 */
-	@SuppressWarnings("deprecation")
 	public synchronized void startMonitor(Monitor monitor) {
 		report.report("start monitor: " + monitor.getName());
 		Thread thread = new Thread(monitor);
@@ -54,7 +53,6 @@ public class MonitorsManager implements TestListener {
 		runningMonitors.put(monitor.getName(), thread);
 	}
 
-	@SuppressWarnings("deprecation")
 	public synchronized void stopMontior(Monitor monitor) {
 		report.report("stop monitor: " + monitor.getName());
 		Thread t = (Thread) runningMonitors.remove(monitor.getName());
@@ -121,7 +119,6 @@ public class MonitorsManager implements TestListener {
 	 *            wait timeout
 	 * @throws Exception
 	 */
-	@SuppressWarnings("deprecation")
 	public void waitForMonitor(Monitor monitor, long timeout) throws Exception {
 		report.report("wait for monitor: " + monitor.getName());
 		Thread t = (Thread) runningMonitors.remove(monitor.getName());

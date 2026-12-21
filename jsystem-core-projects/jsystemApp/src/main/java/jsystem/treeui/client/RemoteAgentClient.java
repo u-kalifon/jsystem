@@ -192,7 +192,6 @@ public class RemoteAgentClient extends JSystemAgentClient {
 		}
 	}
 
-	@SuppressWarnings("deprecation")
 	public static void syncAgentsWithLocalProject(JSystemAgentClient[] clients, boolean loadProjectZip, boolean haltOnError)
 			throws Exception {
 		

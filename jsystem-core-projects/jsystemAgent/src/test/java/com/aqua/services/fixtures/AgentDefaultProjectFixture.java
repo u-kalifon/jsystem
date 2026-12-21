@@ -30,7 +30,6 @@ public class AgentDefaultProjectFixture extends Fixture {
 	/**
 	 * Sync environment with agent first time
 	 */
-	@SuppressWarnings("deprecation")
 	public void setUp() throws Exception {
 		report.report("Synchronize - zipping and etc.", ReportAttribute.BOLD);
 		// New Local Variable

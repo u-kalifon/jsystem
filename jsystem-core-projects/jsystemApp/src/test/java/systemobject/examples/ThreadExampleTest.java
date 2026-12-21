@@ -9,7 +9,6 @@ import jsystem.framework.report.Reporter.ReportStatus;
 import junit.framework.SystemTestCase;
 
 public class ThreadExampleTest extends SystemTestCase {
-	@SuppressWarnings("deprecation")
 	public void testWithWaitForThread() throws Exception {
 		IxiaWork work = new IxiaWork();
 		Thread t = new Thread(work);
@@ -25,7 +24,6 @@ public class ThreadExampleTest extends SystemTestCase {
 		//
 	}
 	
-	@SuppressWarnings("deprecation")
 	public void testWithBusyWaitForThread() throws Exception {
 		IxiaWork work = new IxiaWork();
 		Thread t = new Thread(work);

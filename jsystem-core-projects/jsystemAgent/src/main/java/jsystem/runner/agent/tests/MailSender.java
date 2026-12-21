@@ -48,7 +48,6 @@ public class MailSender {
 	 * @param responseMsg2
 	 * @throws Exception
 	 */
-	@SuppressWarnings("deprecation")
 	public void sendMail(String filesToAttach, boolean isPublished) throws Exception {
 
 		if (!isMailFrameworkOptionsDefined()) {

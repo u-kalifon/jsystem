@@ -34,7 +34,6 @@ public class AgentConnection extends SystemObjectImpl {
 		super();
 	}
 
-	@SuppressWarnings("deprecation")
 	public void init() throws Exception {
 		report.report("In agent init method", ReportAttribute.BOLD);
 		super.init();

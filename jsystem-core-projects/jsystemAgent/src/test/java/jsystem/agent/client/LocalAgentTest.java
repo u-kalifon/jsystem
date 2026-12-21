@@ -66,7 +66,6 @@ public class LocalAgentTest extends SystemTestCase {
 	 * Test running a scenario with the agent Simple test, checking the .run()
 	 * method
 	 */
-	@SuppressWarnings("deprecation")
 	public void testRunAgent() throws Exception {
 		report.report("Set the scenario to be: 'agentScenarioDefault'");
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
@@ -81,7 +80,6 @@ public class LocalAgentTest extends SystemTestCase {
 	 * that create the MyFile.txt Phase 2 : switch scenario Phase 3 : runs the
 	 * new scenario that create the MyFile2.txt
 	 */
-	@SuppressWarnings("deprecation")
 	public void testSwitchAScenario() throws Exception {
 
 		// Start Phase 1
@@ -114,7 +112,6 @@ public class LocalAgentTest extends SystemTestCase {
 	 * Test that the agent resumes after restart at the specific point he has
 	 * stopped.
 	 */
-	@SuppressWarnings("deprecation")
 	public void testResumeAfterRestartAgent() throws Exception {
 
 		// Local Variable
@@ -163,7 +160,6 @@ public class LocalAgentTest extends SystemTestCase {
 	 * Test that the agent resumes after restart at the specific point he has
 	 * stopped.
 	 */
-	@SuppressWarnings("deprecation")
 	public void testLogAfterRestartAgent() throws Exception {
 
 		report.report("Synchonize before the scenario start", ReportAttribute.BOLD);
@@ -223,7 +219,6 @@ public class LocalAgentTest extends SystemTestCase {
 	 * 
 	 * @throws Exception
 	 */
-	@SuppressWarnings("deprecation")
 	public void testRunWithUUID() throws Exception {
 
 		JSystemProperties.getInstance().setPreference(FrameworkOptions.TESTS_CLASS_FOLDER, agentDir + "/projects/jsystemAgentProject/classes");
@@ -277,7 +272,6 @@ public class LocalAgentTest extends SystemTestCase {
 	/**
 	 * Test enable repeat on the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void testEnableRepeat() throws Exception {
 		// Local Variable
 		AgentThread agentThread;
@@ -323,7 +317,6 @@ public class LocalAgentTest extends SystemTestCase {
 	/**
 	 * Test disable a repeat on the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void testDisableRepeat() throws Exception {
 		// Local Variable
 		AgentThread agentThread;
@@ -358,7 +351,6 @@ public class LocalAgentTest extends SystemTestCase {
 	/**
 	 * Test enable endless repeat on the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void testSetRepeatToEndLessLoop() throws Exception {
 		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
@@ -400,7 +392,6 @@ public class LocalAgentTest extends SystemTestCase {
 	/**
 	 * Test getting a log URL from the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void testGetLogUrl() throws Exception {
 		URL url = agentSysObj.client.getLogUrl();
 		report.report("URL is: " + url.toString());
@@ -416,7 +407,6 @@ public class LocalAgentTest extends SystemTestCase {
 	/**
 	 * Test initializing reports on the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void testInitReporters() throws Exception {
 		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
@@ -448,7 +438,6 @@ public class LocalAgentTest extends SystemTestCase {
 	/**
 	 * Test pause the agent actions
 	 */
-	@SuppressWarnings("deprecation")
 	public void testPauseAgent() throws Exception {
 		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
@@ -499,15 +488,11 @@ public class LocalAgentTest extends SystemTestCase {
 		// In the end
 		agentSysObj.client.enableRepeat(false);
 		agentSysObj.client.stop();
-		
-		
-
 	}
 
 	/**
 	 * Test graceful stop on the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void testGracefulStopAgent() throws Exception {
 		// Local Variable
 		AgentThread agentThread;
@@ -574,7 +559,6 @@ public class LocalAgentTest extends SystemTestCase {
 	/**
 	 * Test stopping the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void testStopAgent() throws Exception {
 		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
@@ -596,7 +580,6 @@ public class LocalAgentTest extends SystemTestCase {
 	/**
 	 * Test resuming the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void testResumeAgent() throws Exception {
 		// Local Variable
 		AgentThread agentThread;
@@ -635,7 +618,6 @@ public class LocalAgentTest extends SystemTestCase {
 	/**
 	 * Test setting an active scenario on the agent
 	 */
-	@SuppressWarnings("deprecation")
 	public void testSetActiveScenario() throws Exception {
 
 		report.report("Set Active scenario", ReportAttribute.BOLD);
@@ -672,7 +654,6 @@ public class LocalAgentTest extends SystemTestCase {
 	 * 
 	 * @throws Exception
 	 */
-	@SuppressWarnings("deprecation")
 	public void testGetID() throws Exception {
 
 		report.report("Testing The JSystemAgent getId() Method", ReportAttribute.BOLD);
@@ -694,7 +675,6 @@ public class LocalAgentTest extends SystemTestCase {
 	 * 
 	 * @throws Exception
 	 */
-	@SuppressWarnings("deprecation")
 	public void testGetEngineVersion() throws Exception {
 
 		report.report("Testing The JSystemAgent getEngineVersion() Method", ReportAttribute.BOLD);
@@ -710,7 +690,6 @@ public class LocalAgentTest extends SystemTestCase {
 	 * 
 	 * @throws Exception
 	 */
-	@SuppressWarnings("deprecation")
 	public void testSetGetActiveScenario() throws Exception {
 
 		report.report("Set the scenario to be: 'agentScenarioDefault2'", ReportAttribute.BOLD);
@@ -739,7 +718,6 @@ public class LocalAgentTest extends SystemTestCase {
 	 * 
 	 * @throws Exception
 	 */
-	@SuppressWarnings("deprecation")
 	public void testGetProjectName() throws Exception {
 		report.report("Check that 'getCurrentProjectName' method is working fine", ReportAttribute.BOLD);
 
@@ -755,7 +733,6 @@ public class LocalAgentTest extends SystemTestCase {
 	 * 
 	 * @throws Exception
 	 */
-	@SuppressWarnings("deprecation")
 	public void testChangeProject() throws Exception {
 
 		String projectDir = RunProperties.getInstance().getRunProperty("projectDir");
@@ -786,7 +763,6 @@ public class LocalAgentTest extends SystemTestCase {
 		
 	}
 	
-	@SuppressWarnings("deprecation")
 	public void testcheckListener() throws Exception{
 		agentSysObj.workspaceSettings(RunProperties.getInstance().getRunProperty("projectDir")+"/resources/jsystemAgentProject/classes","scenarios/agentScenarioEvents");
 		ScenariosManager.init();
@@ -833,13 +809,11 @@ public class LocalAgentTest extends SystemTestCase {
      *  
      * @throws Exception
      */
-	@SuppressWarnings("deprecation")
 	public void testFailed() throws Exception{
-		report.report("testFailed(): throw run time exception");
+		report.report("throw run time exception");
 		throw new RuntimeException();
 	}
 
-	@SuppressWarnings("deprecation")
 	private void printListOfDir(){
 		report.report("print list of folders");
 		File f2 = new File(agentDir + "/log/");
@@ -850,7 +824,6 @@ public class LocalAgentTest extends SystemTestCase {
 		}
 	}
 	
-	@SuppressWarnings("deprecation")
 	private void printListOfFiles(){
 		report.report("print list of files from : " + agentDir);
 		File f2 = new File(agentDir);
@@ -860,7 +833,6 @@ public class LocalAgentTest extends SystemTestCase {
 		}
 	}
 	
-	@SuppressWarnings("deprecation")
 	private void synchoronize() throws Exception{
 		// New Local Variable
 		AgentConnection agentConnection = (AgentConnection)system.getSystemObject("AgentConnection");

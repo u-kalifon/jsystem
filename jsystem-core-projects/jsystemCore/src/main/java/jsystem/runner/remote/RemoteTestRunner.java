@@ -784,7 +784,6 @@ public class RemoteTestRunner extends DefaultReporterImpl implements ExtendTestL
 	}
 	
 	@Override
-	@Deprecated 
 	public void report(String title, String message) {
 		report(title, message, ReportStatus.REGULAR, ReportAttribute.NONE);
 	}

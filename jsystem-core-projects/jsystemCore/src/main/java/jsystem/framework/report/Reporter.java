@@ -67,7 +67,6 @@ public interface Reporter extends InteractiveReporter{
 	 * @param message - Report message
 	 * @param attribute - Can hold one of the following values: REGULAR, BOLD, LINK, HTML
 	 */
-	@Deprecated
 	void report(String title, String message, ReportAttribute attribute);
 
 	/**
@@ -85,7 +84,6 @@ public interface Reporter extends InteractiveReporter{
 	 * @param title - Report title
 	 * @param attribute - Can hold one of the following values: REGULAR, BOLD, LINK, HTML
 	 */
-	@Deprecated
 	public void report(String title, ReportAttribute attribute);
 
 	/**
@@ -94,7 +92,6 @@ public interface Reporter extends InteractiveReporter{
 	 * @param title
 	 *            Report title.
 	 */
-	@Deprecated
 	void report(String title);
 
 	/**
@@ -105,7 +102,6 @@ public interface Reporter extends InteractiveReporter{
 	 * @param message
 	 *            Report message.
 	 */
-	@Deprecated
 	void report(String title, String message);
 
 	/**

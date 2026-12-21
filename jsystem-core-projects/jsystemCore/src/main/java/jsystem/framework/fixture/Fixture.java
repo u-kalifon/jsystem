@@ -62,7 +62,6 @@ public abstract class Fixture extends SystemTestCase {
 		tearDown();
 	}
 
-	@SuppressWarnings("deprecation")
 	public void run(int direction) throws Throwable {
 		switch (direction) {
 		case SETUP_DIRECTION:

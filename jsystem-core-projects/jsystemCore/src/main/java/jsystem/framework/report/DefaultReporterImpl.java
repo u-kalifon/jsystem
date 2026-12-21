@@ -52,25 +52,21 @@ public abstract class DefaultReporterImpl implements Reporter {
 		report(title, null, status);
 	}
 
-	@Deprecated
 	@Override
 	public void report(String title) {
 		report(title, ReportStatus.REGULAR);
 	}
 
-	@Deprecated
 	@Override
 	public void addLink(String title, String link) {		
 		report(title, link, ReportStatus.REGULAR, ReportAttribute.LINK);
 	}
 
-	@Deprecated
 	@Override
 	public void report(String title, ReportAttribute attribute){
 		report(title,null, ReportStatus.REGULAR, attribute);
 	}
 	
-	@Deprecated
 	@Override
 	public void report(String title, String message, ReportAttribute attribute){
 		report(title,message, ReportStatus.REGULAR, attribute);

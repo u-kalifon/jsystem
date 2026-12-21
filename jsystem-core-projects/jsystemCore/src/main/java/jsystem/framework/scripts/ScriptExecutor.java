@@ -170,7 +170,6 @@ public abstract class ScriptExecutor extends SystemTestCase {
 	 * Process an stdout line
 	 * @param line the line to process
 	 */
-	@SuppressWarnings("deprecation")
 	protected void processStdOutLine(String line) {
 		report.report(line);
 	}

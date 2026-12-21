@@ -15,7 +15,6 @@ public class PublishTest extends SystemTestCase4 {
 		super();
 	}
 	
-	@SuppressWarnings("deprecation")
 	private void testSendMail() throws Exception{
 		report.report("remove all messages from inbox that might have been sent before without being read properly", ReportAttribute.BOLD);
 		report.report("Read old mails, "+getGmailMessages(-1).length +" Messages found", ReportAttribute.BOLD);
@@ -38,7 +37,6 @@ public class PublishTest extends SystemTestCase4 {
 	 * @throws Exception
 	 */
 	@Test
-	@SuppressWarnings("deprecation")
 	public void checkMailArrived() throws Exception{
 		testSendMail();
 		boolean mailArrived = false;
@@ -66,7 +64,6 @@ public class PublishTest extends SystemTestCase4 {
 		Assert.assertEquals(true, mailArrived);
 	}
 	
-	@SuppressWarnings("deprecation")
 	private MailMessage[] getGmailMessages(int amount) throws Exception{
 		MailUtil mail = new MailUtil();
 		mail.setUserName("ignis2");

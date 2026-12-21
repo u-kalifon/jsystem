@@ -434,7 +434,6 @@ public class LocalAgentTest extends SystemTestCase {
 		}
 	}
 
-	@SuppressWarnings("deprecation")
 	public boolean checkIfFileExists(String fileFullPath) {
 		File checkFile;
 
@@ -450,7 +449,6 @@ public class LocalAgentTest extends SystemTestCase {
 
 	}
 
-	@SuppressWarnings("deprecation")
 	public boolean emptyFile(String fileFullPath) throws Exception {
 		File file;
 		Writer output = null;
@@ -465,7 +463,6 @@ public class LocalAgentTest extends SystemTestCase {
 		return false;
 	}
 
-	@SuppressWarnings("deprecation")
 	public boolean deleteFile(String fileFullPath) {
 		File file;
 

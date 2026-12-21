@@ -23,7 +23,6 @@ public class ParametersTest extends ParamsLevel2 {
 	 *
 	 */
 	@TestProperties(name = "Generate traffic were packet size is ${PacketSize} using setup ${SetupName}")
-	@SuppressWarnings("deprecation")
 	public void testParameters(){
 		report.report("packetSize: " + packetSize);
 		report.report("setupName: " + setupName);
