@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
 
 import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportStatus;
 
 /**
  * TestReportModel This class implements the table model
@@ -35,16 +36,8 @@ public class TestReportModel extends DefaultTableModel {
 
 	private final int FIRST = 0;
 
-	private final int NONE = 0;
-
-	private final int OK = 1;
-
-	private final int FAIL = -1;
-	
-	private final int WARNING = 2;
-
+	//columns
 	private final int COMMAND = 0;
-
 	private final int STATUS = 1;
 
 	// Data
@@ -77,16 +70,14 @@ public class TestReportModel extends DefaultTableModel {
 		case STATUS:
 
 			switch (command.status) {
-			case NONE:
+			case REGULAR:
 				return "";
-			case OK:
+			case PASS:
 				return "Pass";
 			case FAIL:
 				return "Fail";
 			case WARNING:
-				return "Warning";
-				 
-			    
+				return "Warning"; 
 			default:
 				return "";
 			}
@@ -160,7 +151,7 @@ public class TestReportModel extends DefaultTableModel {
 
 	public int addCommand(String command) {
 
-		TestReportCommand newCommand = new TestReportCommand(command, NONE);
+		TestReportCommand newCommand = new TestReportCommand(command, ReportStatus.REGULAR);
 
 		if (allDataList.size() == MAX_ALLOWED_CACHE) {
 			int index = 0;
@@ -184,19 +175,12 @@ public class TestReportModel extends DefaultTableModel {
 	 * @param status - the status is passed on from the <I>Reporter</I> class
 	 * @param bold
 	 */
-	public void addStatus(int index, int status, boolean bold) {
+	public void addStatus(int index, ReportStatus status, boolean bold) {
 
-		TestReportCommand command = (TestReportCommand) allDataList.get(index);
+		TestReportCommand command = allDataList.get(index);
 		if (command != null) {
 			command.bold = bold;
-
-			if (status == Reporter.PASS) {
-				command.status = OK;
-			} else if (status == Reporter.WARNING){
-				command.status = WARNING;
-			} else{
-				command.status = FAIL ;
-			}
+			command.status = status;
 			
 			handleDataChange(SAME);
 		}
@@ -208,6 +192,6 @@ public class TestReportModel extends DefaultTableModel {
 			return null;
 		}
 
-		return (TestReportCommand) allDataList.get(index);
+		return allDataList.get(index);
 	}
 }

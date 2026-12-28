@@ -98,7 +98,7 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 	 * @param status
 	 *            int value to indicate Pass/Fail/Warning
 	 */
-	public void setReportStatus(int status, boolean bold) {
+	public void setReportStatus(ReportStatus status, boolean bold) {
 
 		commandsModel.addStatus(lastIndex, status, bold);
 		getTableHeader().repaint();
@@ -180,7 +180,7 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 			/**
 			 * ddetermine the color for the text
 			 */
-			if (currentCommand.status == FAIL) {
+			if (currentCommand.status == ReportStatus.FAIL) {
 				textColor = new Color(0xc9, 0x16, 0x25);
 			} else {
 				if (currentCommand.bold){
@@ -254,12 +254,11 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 				} else {
 					setText(null);
 					
-					if (currentCommand.status == FAIL) {
+					if (currentCommand.status == ReportStatus.FAIL) {
 						setIcon(ImageCenter.getInstance().getImage(ImageCenter.ICON_REPORT_FAIL));
-					} else if (currentCommand.status == WARNING) {
+					} else if (currentCommand.status == ReportStatus.WARNING) {
 						setIcon(ImageCenter.getInstance().getImage(ImageCenter.ICON_REPORT_WARNING));
-					} 
-					else {
+					} else if (currentCommand.status == ReportStatus.PASS) {
 						setIcon(ImageCenter.getInstance().getImage(ImageCenter.ICON_REPORT_PASS));
 					}
 				}
@@ -463,12 +462,7 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 			return;
 		}
 		lastIndex = commandsModel.addCommand(title);
-		int status = switch (reportStatus) {
-			case FAIL -> Reporter.FAIL;
-			case PASS -> Reporter.PASS;
-			default -> Reporter.WARNING;
-		};
-		setReportStatus(status, bold == ReportAttribute.BOLD);
+		setReportStatus(reportStatus, bold == ReportAttribute.BOLD);
 		Rectangle r = getCellRect(getRowCount(), 0, true);
 
 		r.setLocation((int) r.getX(), (int) r.getY() + 40);
