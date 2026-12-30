@@ -7,6 +7,7 @@ import java.io.File;
 
 import jsystem.framework.RunProperties;
 import jsystem.framework.fixture.Fixture;
+import jsystem.framework.report.Reporter.ReportAttribute;
 import jsystem.runner.agent.ProjectComponent;
 import jsystem.runner.projectsync.ProjectZip;
 
@@ -30,7 +31,7 @@ public class AgentDefaultProjectFixture extends Fixture {
 	 * Sync environment with agent first time
 	 */
 	public void setUp() throws Exception {
-		report.step("Synchronize - zipping and etc.");
+		report.report("Synchronize - zipping and etc.", ReportAttribute.BOLD);
 		// New Local Variable
 		agentConnection = (AgentConnection) system.getSystemObject("AgentConnection");
 		String projectClasses = RunProperties.getInstance().getRunProperty("projectDir") + "/resources/jsystemAgentProject/classes";
@@ -39,13 +40,13 @@ public class AgentDefaultProjectFixture extends Fixture {
 		File zippedProject = null;
 		// End New Local Variable
 		// Zipping
-		report.step("Creating zip file from " + projectClasses);
+		report.report("Creating zip file from " + projectClasses, ReportAttribute.BOLD);
 		ProjectZip zipper = new ProjectZip(new File(projectClasses));
 		zippedProject = zipper.zipProject(ProjectComponent.values());
 		String projectName = ProjectZip.getProjectNameFromClassesPath(new File(projectClasses));
-		report.step("Sending the project " + projectName + " in zip file");
+		report.report("Sending the project " + projectName + " in zip file", ReportAttribute.BOLD);
 		agentConnection.client.synchronizeProject(zippedProject, projectName, currentScenario, sutFile, null, null);
 		// End Zipping
-		report.step("End of Synchronize - zipping and etc.");
+		report.report("End of Synchronize - zipping and etc.", ReportAttribute.BOLD);
 	}
 }

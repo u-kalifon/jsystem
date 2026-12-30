@@ -24,7 +24,7 @@ public class ChangeSutTest extends SystemTestCase {
 	 * 
 	 */
 	public void changeSut() throws Exception {
-		report.report("Close all SystemObjects");
+		report.report("Change SUT: Close all SystemObjects");
 		SystemManagerImpl.getInstance().closeAllObjects();
 		SutFactory.getInstance().setSut(sut);
 	}

@@ -7,6 +7,7 @@ import java.io.StringReader;
 import java.lang.reflect.Method;
 import java.util.Properties;
 
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.system.DefaultSystemObjectAdaptor;
 import jsystem.framework.system.SystemObject;
 import jsystem.framework.system.SystemObjectAdaptor;
@@ -26,7 +27,7 @@ public class SystemObjectOperation extends SystemTestCase {
 		// find the method in the obj
 		Method m = MethodElement.findMethod(obj.getClass(), methodName, descriptor);
 		if(m == null){
-			report.report("The method " + methodName + " was not found");
+			report.report("The method " + methodName + " was not found", ReportStatus.FAIL);
 			throw new Exception("The method " + methodName + " was not found");
 		}
 		SystemObjectAdaptor adaptor = new DefaultSystemObjectAdaptor();

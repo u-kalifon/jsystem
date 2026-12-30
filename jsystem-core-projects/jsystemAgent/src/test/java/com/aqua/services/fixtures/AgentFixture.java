@@ -4,6 +4,8 @@
 package com.aqua.services.fixtures;
 
 import jsystem.framework.fixture.Fixture;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 
 import com.aqua.services.AgentConnection;
 
@@ -25,19 +27,19 @@ public class AgentFixture extends Fixture {
 	 * Start and upload the agent
 	 */
 	public void setUp() throws Exception {
-		report.step("Fixture set up");
+		report.report("Fixture set up", ReportAttribute.BOLD);
 		agentConnection = (AgentConnection)system.getSystemObject("AgentConnection");
 		report.report("Create agent dir");
 		agentConnection.createAgentDir();
-		report.report("Start agent " );
+		report.report("Start agent ...");
 		agentConnection.startAgent();
-		report.step("End of fixture set up");
+		report.report("End of fixture set up", ReportAttribute.BOLD);
 	}
 
 	public void tearDown() throws Exception {
 		agentConnection = (AgentConnection)system.getSystemObject("AgentConnection");
 		if (!agentConnection.stopAgent()) {
-			report.report("Failed shutting down the agent",false);
+			report.report("Failed shutting down the agent", ReportStatus.FAIL);
 		}
 	}
 

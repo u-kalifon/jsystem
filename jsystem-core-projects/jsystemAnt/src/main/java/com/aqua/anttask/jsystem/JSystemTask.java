@@ -41,6 +41,8 @@ import java.util.Vector;
 
 import jsystem.framework.distributedexecution.DistributedRunExecutor;
 import jsystem.framework.report.ListenerstManager;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.DistributedExecutionHelper;
 import jsystem.framework.scenario.RunningProperties;
 import jsystem.framework.scenario.ScenarioHelpers;
@@ -841,7 +843,7 @@ public class JSystemTask extends Task {
 			if (ScenarioHelpers.wasCurrentScenarioSignaledToAbort()){
 				String message = String.format("%s - scenario was signaled to abort. Skipping test execution.", testName); 
 				log(message);
-				ListenerstManager.getInstance().report(message);
+				ListenerstManager.getInstance().report(message, null, ReportStatus.REGULAR, ReportAttribute.BOLD);
 	    		return;		
 			}
 			if (DistributedExecutionHelper.doRemoteExecution(uuid)){

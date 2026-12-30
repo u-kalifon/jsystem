@@ -10,16 +10,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import javax.management.Notification;
 import javax.management.NotificationListener;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import jsystem.framework.fixture.Fixture;
 import jsystem.framework.report.JSystemListeners;
 import jsystem.framework.report.ReportElement;
-import jsystem.framework.report.Reporter;
 import jsystem.framework.report.TestInfo;
 import jsystem.framework.scenario.JTestContainer;
 import jsystem.framework.scenario.Parameter;
@@ -195,68 +194,38 @@ public class AgentClientListenersManager implements JSystemListeners,Notificatio
 		return false;
 	}
 
-	public void report(String title, String message, boolean status,
-			boolean bold) {
-		invokeMethod("report",new Object[]{title,message,status,bold},new Class[]{String.class,String.class,boolean.class,boolean.class});
-
-	}
-
-	public void report(String title, String message, boolean status) {
-		invokeMethod("report",new Object[]{title,message,status},new Class[]{String.class,String.class,boolean.class});
-
-	}
-
-	public void report(String title, boolean status) {
-		invokeMethod("report",new Object[]{title,status},new Class[]{String.class,boolean.class});
-
-	}
-
 	public void report(String title) {
-		invokeMethod("report",new Object[]{title},new Class[]{String.class});
+		invokeMethod("report", new Object[]{title}, new Class[]{String.class});
 	}
 
 	public void report(String title, Throwable t) {
-		invokeMethod("report",new Object[]{title,t},new Class[]{String.class,Throwable.class});
-
-	}
-
-	public void report(String title, String message, int status, boolean bold) {
-		invokeMethod("report",new Object[]{title,message,status,bold},new Class[]{String.class,String.class,int.class,boolean.class});
-	}
-
-	public void report(String title, String message, int status, boolean bold,
-			boolean html, boolean step, boolean link) {
-		invokeMethod("report",new Object[]{title,message,status,bold,html,step,link},new Class[]{String.class,String.class,int.class,boolean.class,boolean.class,boolean.class,boolean.class});
-	}
-
-	public void report(ReportElement report) {
-		invokeMethod("report",new Object[]{report},new Class[]{ReportElement.class});
-	}
-
-	public void report(String title, int status) {
-		invokeMethod("report",new Object[]{title,status},new Class[]{String.class,int.class});
-	}
-
-	public void report(String title, String message, int status) {
-		invokeMethod("report",new Object[]{title,message,status},new Class[]{String.class,String.class,int.class});
+		invokeMethod("report",new Object[]{title,t}, new Class[]{String.class, Throwable.class});
 	}
 	
-	public void report(String title, ReportAttribute attribute){
-		report(title, null, Reporter.PASS, attribute);
+	public void report(String title, ReportAttribute attribute) {
+		invokeMethod("report", new Object[]{title, attribute}, new Class[]{String.class, ReportAttribute.class});
 	}
 	
-	
-	public void report(String title, String message, ReportAttribute attribute){
-		report(title, message, Reporter.PASS, attribute);
+	public void report(String title, ReportStatus status) {
+		invokeMethod("report", new Object[]{title, status}, new Class[]{String.class, ReportStatus.class});
 	}
-    
-	public void report(String title, String message, int status, ReportAttribute attribute){
-		report(title, message, status, attribute == ReportAttribute.BOLD, attribute == ReportAttribute.HTML, attribute == ReportAttribute.STEP, attribute == ReportAttribute.LINK);
+	
+	public void report(String title, String message) {
+		invokeMethod("report", new Object[]{title, message}, new Class[]{String.class, String.class});
+	}
+	
+	public void report(String title, String message, ReportAttribute attribute) {
+		invokeMethod("report", new Object[]{title, message, attribute}, new Class[]{String.class, String.class, ReportAttribute.class});
 	}
 
-	public void reportHtml(String title, String html, boolean status) {
-		invokeMethod("reportHtml",new Object[]{title,html,status},new Class[]{String.class,String.class,boolean.class});
+	public void report(String title, String message, ReportStatus status) {
+		invokeMethod("report", new Object[]{title, message, status}, new Class[]{String.class, String.class, ReportStatus.class});
 	}
+
+	public void report(String title, String message, ReportStatus status, ReportAttribute attribute) {
+		invokeMethod("report", new Object[]{title, message, status, attribute}, new Class[]{String.class, String.class, ReportStatus.class, ReportAttribute.class});
+	}
+
 	public void saveFile(String fileName, byte[] content) {
 		invokeMethod("saveFile",new Object[]{fileName,content},new Class[]{String.class,byte[].class});
 	}
@@ -290,17 +259,9 @@ public class AgentClientListenersManager implements JSystemListeners,Notificatio
 		invokeMethod("startBufferingReports",new Object[]{printBufferdReportsInRunTime},null);
 	}
 	
-	public void startLevel(String level, int place) throws IOException {
-		invokeMethod("startLevel",new Object[]{level,place},new Class[]{String.class,int.class});
-	}
-	
-	public void startLevel(String level) throws IOException {
-		startLevel(level, Reporter.CurrentPlace);
-	}
-
-	public void startLevel(String level, EnumReportLevel place)
+	public void startLevel(String level)
 			throws IOException {
-		invokeMethod("startLevel",new Object[]{level,place},new Class[]{String.class,EnumReportLevel.class});
+		invokeMethod("startLevel",new Object[]{level},new Class[]{String.class});
 	}
 
 	public void startReport(String methodName, String parameters) {
@@ -356,25 +317,39 @@ public class AgentClientListenersManager implements JSystemListeners,Notificatio
 		invokeMethod("handleNotification",new Object[]{notification,handback},new Class[] {Notification.class,Object.class});
 	}
 
-	private Object invokeMethod(String methodName,Object[] objects,Class<?>[] classes){
+	private Object invokeMethod(String methodName, Object[] objects, Class<?>[] classes){
 		Method method =null;
 		Object retVal = null;
 		Object[] listenersObj = listeners.toArray(new Object[0]);
 		for (Object o:listenersObj){
 			try {
-				method = 
-					o.getClass().getMethod(methodName,classes);
-			}catch (Exception e) {
-				log.debug( methodName + " was not found in " + o.getClass().getName());
+				method = o.getClass().getMethod(methodName, classes);
+			} catch (Exception e) {
+				log.error(methodSignature(methodName, classes) + " was not found in " + o.getClass().getName());
 				continue;
 			}		
 			try {
-				retVal = method.invoke(o,objects);
-			}catch (Throwable t){
-				log.warn("Failed executing method" + methodName,t);
+				retVal = method.invoke(o, objects);
+			} catch (Throwable t) {
+				log.error("Failed executing method " + methodSignature(methodName, classes) + " on " + o.getClass().getName(), t);
 			}
 		}
 		return retVal;
+	}
+
+	private String methodSignature(String methodName, Class<?>[] classes) {
+		StringBuilder signature = new StringBuilder(methodName);
+		signature.append("(");
+		for (int i = 0; i < classes.length; i++) {
+			if (i > 0) {
+				signature.append(", ");
+			}
+			// You can use getTypeName() for full generics (e.g., List<String>)
+			// or getSimpleName() to omit package names (e.g., java.lang.String vs String)
+			signature.append(classes[i].getSimpleName());
+		}
+		signature.append(")");
+		return signature.toString();
 	}
 
 	@Override
@@ -424,12 +399,6 @@ public class AgentClientListenersManager implements JSystemListeners,Notificatio
 			String value) {
 		// TODO Auto-generated method stub
 		
-	}
-
-	@Override
-	public boolean isSilent() {
-		// TODO Auto-generated method stub
-		return false;
 	}
 
 	@Override

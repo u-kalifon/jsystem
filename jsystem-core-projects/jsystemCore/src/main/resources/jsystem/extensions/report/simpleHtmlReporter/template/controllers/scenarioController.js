@@ -57,8 +57,6 @@ function createStatusIcon(status) {
                 '<path d="M8 6.5v3.5M8 12h.01" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>' +
                 '</svg>');
             break;
-        default:
-            return null;
     }
     return $icon;
 }

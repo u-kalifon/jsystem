@@ -182,7 +182,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				loadReporter(reporterClassName);
 			} catch (Exception e) {
 				log.warn("fail to load reporter: " + reporterClassName, e);
-				report("load reporter exception", StringUtils.getStackTrace(e), true);
+				report("load reporter exception", StringUtils.getStackTrace(e), ReportStatus.WARNING);
 			}
 		}
 		runningTests = new Vector<Test>();
@@ -203,7 +203,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 			serializeReporters(fos);
 			RunnerStatePersistencyManager.getInstance().setRunOnStart(true);
 			RunnerStatePersistencyManager.getInstance().setLoadReporters(true);
-			step("Agent is about to restart");
+			report("Agent is about to restart", ReportAttribute.BOLD);
 		} catch (Exception e) {
 			log.warn("Failed saving reporters state" + e.getMessage());
 		} finally {
@@ -211,7 +211,6 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				fos.close();
 			} catch (Exception e) {
 			}
-			;
 		}
 	}
 
@@ -296,7 +295,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 					}
 				}
 			} else {
-				report("Fail: " + t.getMessage(), StringUtils.getStackTrace(t), Reporter.WARNING);
+				report("Fail: " + t.getMessage(), StringUtils.getStackTrace(t), ReportStatus.WARNING);
 			}
 			reportOnStack(StringUtils.getStackTrace(t), "error");
 		} finally {
@@ -311,7 +310,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 		try {
 			isError = true;
 			if (!inKnownIssueState()) {
-				report("Fail: " + message, stack, !getLastTestFailed());
+				report("Fail: " + message, stack, getLastTestFailed() ? ReportStatus.FAIL : ReportStatus.PASS);
 				for (int i = 0; i < listeners.size(); i++) {
 					Object currentObject = listeners.get(i);
 					if (currentObject instanceof TestListener) {
@@ -324,7 +323,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 					}
 				}
 			} else {
-				report("Fail: " + message, stack, Reporter.WARNING);
+				report("Fail: " + message, stack, ReportStatus.WARNING);
 			}
 			reportOnStack(stack, "error");
 		} finally {
@@ -366,9 +365,9 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				title = t.getClass().getName();
 			}
 			if (negativeState) {
-				report(title, StringUtils.getStackTrace(t), Reporter.PASS);
+				report(title, StringUtils.getStackTrace(t), ReportStatus.PASS);
 			} else if (inKnownIssueState()) {
-				report(title, StringUtils.getStackTrace(t), Reporter.WARNING);
+				report(title, StringUtils.getStackTrace(t), ReportStatus.WARNING);
 			} else {
 				report(title, t);
 			}
@@ -403,11 +402,11 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				title = "Failure";
 			}
 			if (negativeState) {
-				report(title, stack, Reporter.PASS);
+				report(title, stack, ReportStatus.PASS);
 			} else if (inKnownIssueState()) {
-				report(title, stack, Reporter.WARNING);
+				report(title, stack, ReportStatus.WARNING);
 			} else {
-				report(title, stack, false);
+				report(title, stack, ReportStatus.FAIL);
 			}
 		}
 		if (!inKnownIssueState() && !negativeState) {
@@ -495,7 +494,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 			RunnerTest runnerTest = ScenarioHelpers.getRunnerTest(test);
 			if (runnerTest.isPassAssumingFlags()) {
 				// Test Failed as expected - report success
-				step("Negative test - Test failed as expected");
+				report("Negative test - Test failed as expected", null, ReportStatus.PASS, ReportAttribute.BOLD);
 				if (!runnerTest.isWarning()) {
 					// warning should not change to pass (support for known
 					// issue tests)
@@ -503,7 +502,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				}
 			} else if (!runnerTest.isError()) {
 				// Test passed but should have failed - report error
-				report(CommonResources.NEGATIVE_TEST_STRING, false);
+				report(CommonResources.NEGATIVE_TEST_STRING, null, ReportStatus.FAIL, ReportAttribute.BOLD);
 				runnerTest.setStatus(RunnerTest.STAT_FAIL);
 			}
 		}
@@ -976,7 +975,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 		}
 	}
 
-	public void startLevel(String level, int place) throws IOException {
+	public void startLevel(String level) throws IOException {
 		if (isSilent()) {
 			return;
 		}
@@ -989,7 +988,6 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 			re.setOriginator(Thread.currentThread().getName());
 			re.setTime(System.currentTimeMillis());
 			re.setStartLevel(true);
-			re.setLevelPlace(place);
 			reportsBuffer.add(re);
 			return;
 		}
@@ -997,7 +995,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 			Object currentObject = listeners.get(i);
 			if (currentObject instanceof ExtendLevelTestReporter) {
 				try {
-					((ExtendLevelTestReporter) currentObject).startLevel(level, place);
+					((ExtendLevelTestReporter) currentObject).startLevel(level);
 				} catch (Throwable ex) {
 					log.error("Fail to report", ex);
 				}
@@ -1034,24 +1032,27 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 	}
 
 	@Override
-	public synchronized void report(String title, String message, int status, boolean bold, boolean html, boolean step,
-			boolean link) {
+	public synchronized void report(String title, String message) {
+		report(title, message, ReportStatus.REGULAR, ReportAttribute.NONE);
+	}
+
+	@Override
+	public synchronized void report(String title, String message, ReportStatus reportStatus, ReportAttribute attribute) {
 		if (isSilent()) {
 			return;
 		}
 
-		if (buffering && !step) {
+		if (buffering && attribute != null) {
 			if (reportsBuffer == null) {
 				reportsBuffer = new ArrayList<ReportElement>();
 			}
 			ReportElement newReportElementInstance = new ReportElement();
 			newReportElementInstance.setTitle(title);
 			newReportElementInstance.setMessage(message);
-			newReportElementInstance.setStatus(status);
-			newReportElementInstance.setBold(bold);
-			newReportElementInstance.setHtml(html);
-			newReportElementInstance.setStep(step);
-			newReportElementInstance.setLink(link);
+			newReportElementInstance.setStatus(reportStatus == ReportStatus.PASS ? Reporter.PASS : Reporter.FAIL);
+			newReportElementInstance.setBold(attribute == ReportAttribute.BOLD);
+			newReportElementInstance.setHtml(attribute == ReportAttribute.HTML);
+			newReportElementInstance.setLink(attribute == ReportAttribute.LINK);
 			newReportElementInstance.setOriginator(Thread.currentThread().getName());
 			newReportElementInstance.setTime(System.currentTimeMillis());
 			reportsBuffer.add(newReportElementInstance);
@@ -1061,26 +1062,26 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 		}
 
 		if (failToPass) {
-			status = Reporter.PASS;
+			reportStatus = ReportStatus.PASS;
 		}
-		if (status == Reporter.FAIL && failToWarning) {
-			status = Reporter.WARNING;
+		if (reportStatus == ReportStatus.FAIL && failToWarning) {
+			reportStatus = ReportStatus.WARNING;
 		}
 
-		if (testMarkedNegativeTest && !title.equals(CommonResources.NEGATIVE_TEST_STRING) && status == Reporter.FAIL) {
+		if (testMarkedNegativeTest && !title.equals(CommonResources.NEGATIVE_TEST_STRING) && reportStatus == ReportStatus.FAIL) {
 			if (currentTest != null) {
 				ScenarioHelpers.getRunnerTest(currentTest).setFailureOccurred(true);
 			}
 			if (!isError) {
-				status = Reporter.PASS;
+				reportStatus = ReportStatus.PASS;
 			}
 		}
 
-		if (inKnownIssueState() && status == Reporter.FAIL) {
-			status = Reporter.WARNING;
+		if (inKnownIssueState() && reportStatus == ReportStatus.FAIL) {
+			reportStatus = ReportStatus.WARNING;
 		}
 
-		if (status == Reporter.FAIL) {
+		if (reportStatus == ReportStatus.FAIL) {
 			setLastTestFail(true);
 			if (systemTest != null) {
 				systemTest.addFailCause(title);
@@ -1090,7 +1091,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 		if (message != null && message.equals("null")) {
 			message = null;
 		}
-		if (status == Reporter.WARNING) {
+		if (reportStatus == ReportStatus.WARNING) {
 			if (currentTest != null) {
 				addWarning(currentTest);
 			}
@@ -1098,57 +1099,52 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				systemTest.addFailCause(title);
 			}
 		}
-		if (link) {
+		if (attribute == ReportAttribute.LINK) {
 			for (int i = 0; i < listeners.size(); i++) {
 				Object currentObject = listeners.get(i);
 				if (currentObject instanceof ExtendTestReporter) {
 					try {
-						((ExtendTestReporter) currentObject).report(title, message, status, false, false, true);
+						((ExtendTestReporter) currentObject).report(title, message, reportStatus, ReportAttribute.LINK);
 					} catch (Throwable ex) {
 						log.error("Fail to addLink", ex);
 					}
 				} else if (currentObject instanceof TestReporter) {
 					try {
-						((TestReporter) currentObject).report(title, message, status, bold);
+						((TestReporter) currentObject).report(title, message, reportStatus, ReportAttribute.BOLD);
 					} catch (Throwable ex) {
 						log.error("Fail to addLink", ex);
 					}
 				}
 			}
-		} else if (html) {
+		} else if (attribute == ReportAttribute.HTML) {
 			for (int i = 0; i < listeners.size(); i++) {
 				Object currentObject = listeners.get(i);
 				if (currentObject instanceof ExtendTestReporter) {
 					try {
-						((ExtendTestReporter) currentObject).report(title, message, status, false, true, false);
+						((ExtendTestReporter) currentObject).report(title, message, reportStatus, ReportAttribute.HTML);
 					} catch (Throwable ex) {
 						log.error("Fail to reportHtml", ex);
 					}
 				} else if (currentObject instanceof TestReporter) {
 					try {
-						((TestReporter) currentObject).report(title, message, status, bold);
+						((TestReporter) currentObject).report(title, message, reportStatus, ReportAttribute.NONE);
 					} catch (Throwable ex) {
 						log.error("Fail to report", ex);
 					}
 				}
-			}
-		} else if (step) {
-			report(title, null, Reporter.PASS, true, false, false, false);
-			if (currentTest != null && currentTest instanceof SystemTest) {
-				((SystemTest) currentTest).addExecutedSteps(title);
 			}
 		} else {
 			for (int i = 0; i < listeners.size(); i++) {
 				Object currentObject = listeners.get(i);
 				if (currentObject instanceof ExtendTestReporter) {
 					try {
-						((ExtendTestReporter) currentObject).report(title, message, status, bold, false, false);
+						((ExtendTestReporter) currentObject).report(title, message, reportStatus, attribute == ReportAttribute.BOLD ? ReportAttribute.BOLD : ReportAttribute.NONE);
 					} catch (Throwable ex) {
 						log.error("Fail to report", ex);
 					}
 				} else if (currentObject instanceof TestReporter) {
 					try {
-						((TestReporter) currentObject).report(title, message, status, bold);
+						((TestReporter) currentObject).report(title, message, reportStatus, attribute == ReportAttribute.BOLD ? ReportAttribute.BOLD : ReportAttribute.NONE);
 					} catch (Throwable ex) {
 						log.error("Fail to report", ex);
 					}
@@ -1176,7 +1172,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 		if (StringUtils.hasNotAllowedSpecialCharacters(key) || StringUtils.hasNotAllowedSpecialCharacters(value)) {
 			String title2 = "Warning: found unallowed characters from \"" + StringUtils.notAllowedCharacters + "\""
 					+ " in property: " + property;
-			report(title2, false);
+			report(title2, ReportStatus.WARNING);
 			return;
 		}
 		for (int i = 0; i < listeners.size(); i++) {
@@ -1189,7 +1185,7 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				}
 			} else if (currentObject instanceof TestReporter) {
 				try {
-					((TestReporter) currentObject).report(title, null, true, false);
+					((TestReporter) currentObject).report(title, null, ReportStatus.PASS, ReportAttribute.NONE);
 				} catch (Throwable ex) {
 					log.error("Fail to report", ex);
 				}
@@ -1213,10 +1209,6 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 			}
 		}
 		return result;
-	}
-
-	public void startLevel(String level, EnumReportLevel place) throws IOException {
-		startLevel(level, place.value());
 	}
 
 	public void executionEnded(String scenarioName) {
@@ -1416,6 +1408,11 @@ public class RunnerListenersManager extends DefaultReporterImpl implements JSyst
 				}
 			}
 		}
+	}
+
+	@Override
+	public void report(String title, Throwable error) {
+		report(error.getClass().getSimpleName(), StringUtils.getStackTrace(error), ReportStatus.FAIL, ReportAttribute.NONE);
 	}
 }
 

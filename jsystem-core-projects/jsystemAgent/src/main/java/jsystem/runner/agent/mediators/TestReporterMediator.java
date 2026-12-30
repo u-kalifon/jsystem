@@ -6,8 +6,9 @@ package jsystem.runner.agent.mediators;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import jsystem.framework.report.Reporter;
 import jsystem.framework.report.TestReporter;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.runner.agent.notifications.NotificationLevel;
 import jsystem.runner.agent.notifications.ReportNotification;
 import jsystem.runner.agent.server.RunnerAgent;
@@ -32,19 +33,14 @@ public class TestReporterMediator extends BaseMediator implements TestReporter {
 
 	}
 
-	public void report(String title, String message, boolean isPass,boolean bold) {
-		report(title,message,isPass ? Reporter.PASS:Reporter.FAIL,bold);
-	}
-
-	public void report(String title, String message, int status, boolean bold) {
+	public void report(String title, String message, ReportStatus status, ReportAttribute bold) {
 		if (NotificationLevel.getCurrentNotificationLevel().compareTo(NotificationLevel.ALL_ONLY_TITLE) > 0){
 			return;
 		}
 		if (NotificationLevel.getCurrentNotificationLevel().equals(NotificationLevel.ALL_ONLY_TITLE)){
 			message = null;
 		}
-		log.trace("report(String title, String message, boolean status, boolean bold)");
-		sendNotification(new ReportNotification(runnerAgent().getClass().getName(),title,message,status,bold));
+		log.trace("report(String title, String message, ReportStatus status, ReportAttribute bold)");
+		sendNotification(new ReportNotification(runnerAgent().getClass().getName(), title, message, status, bold));
 	}
-
 }

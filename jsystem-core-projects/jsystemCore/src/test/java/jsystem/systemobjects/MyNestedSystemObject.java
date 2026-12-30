@@ -10,6 +10,9 @@ import jsystem.framework.system.SystemObjectImpl;
 public class MyNestedSystemObject extends SystemObjectImpl {
 	public MyNestedSystemObject[] arrayOfNested;
 	public static HashSet<Integer> setOfIndices = new HashSet<Integer>();
+	
+	@Override
+	@SuppressWarnings("deprecation")
 	public void close() {
 		super.close();
 		report.report("closing " + getName() + getSOArrayIndex() );

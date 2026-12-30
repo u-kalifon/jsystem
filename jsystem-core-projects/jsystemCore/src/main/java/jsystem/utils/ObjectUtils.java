@@ -60,4 +60,15 @@ public class ObjectUtils {
         }
         return false;
     }
+
+    public static <E extends Enum<E>> E parseEnum(String raw, Class<E> enumType, E fallback) {
+        if (raw == null || raw.isBlank()) {
+            return fallback;
+        }
+        try {
+            return Enum.valueOf(enumType, raw.trim());
+        } catch (IllegalArgumentException ex) {
+            return fallback;
+        }
+    }
 }

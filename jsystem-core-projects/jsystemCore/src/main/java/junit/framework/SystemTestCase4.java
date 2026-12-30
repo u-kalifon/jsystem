@@ -75,4 +75,13 @@ public class SystemTestCase4 extends SystemTestCaseImpl implements SystemTest, U
 	public void handleUIEvent(HashMap<String, Parameter> map, String methodName) throws Exception {
 
 	}
+
+	@Override
+	public void sleep(long time) {
+		try {
+			Thread.sleep(time);
+		} catch (InterruptedException ignore) {
+			
+		}
+	}
 }

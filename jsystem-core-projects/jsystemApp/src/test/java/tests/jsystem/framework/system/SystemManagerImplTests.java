@@ -5,6 +5,7 @@ package tests.jsystem.framework.system;
 
 import java.util.Vector;
 
+import jsystem.framework.report.Reporter.ReportAttribute;
 import jsystem.framework.sut.SutFactory;
 import jsystem.framework.system.SystemManagerImpl;
 import junit.framework.SystemTestCase;
@@ -23,7 +24,7 @@ public class SystemManagerImplTests extends SystemTestCase {
 	public void testGetAllObjects(){
 		SutFactory.getInstance().setSut("xml4Test2.xml");
 		
-		report.step("Check Method brings all SUT elemnts");
+		report.report("Check Method brings all SUT elemnts", ReportAttribute.BOLD);
 		
 		Vector<String> vector = SystemManagerImpl.getAllObjects();
 	
@@ -33,7 +34,7 @@ public class SystemManagerImplTests extends SystemTestCase {
 		assertEquals("obj", vector.get(1));
 		assertEquals("notSO", vector.get(2));
 		
-		report.step("Check Method brings Only System Objects SUT elemnts");
+		report.report("Check Method brings Only System Objects SUT elemnts", ReportAttribute.BOLD);
 		
 		vector = SystemManagerImpl.getAllObjects(true);
 	

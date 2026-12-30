@@ -337,7 +337,7 @@ public class ListenerstManager extends DefaultReporterImpl implements
 		checkExecutionStatus();
 	}
 
-	public void startLevel(String level, int place) throws IOException {
+	public void startLevel(String level) throws IOException {
 		if (isSilent()) {
 			return;
 		}
@@ -350,11 +350,10 @@ public class ListenerstManager extends DefaultReporterImpl implements
 			re.setOriginator(Thread.currentThread().getName());
 			re.setTime(System.currentTimeMillis());
 			re.setStartLevel(true);
-			re.setLevelPlace(place);
 			reportsBuffer.add(re);
 			return;
 		}
-		remoteRunner.startLevel(level, place);
+		remoteRunner.startLevel(level);
 	}
 
 	public void stopLevel() throws IOException {
@@ -486,8 +485,29 @@ public class ListenerstManager extends DefaultReporterImpl implements
 	}
 
 	@Override
-	public synchronized void report(String title, String message, int status,
-			boolean bold, boolean html, boolean step, boolean link) {
+	public synchronized void report(String title, String message) {
+		report(title, message, ReportStatus.REGULAR, ReportAttribute.NONE);
+	}
+
+	@Override
+	public void report(String title, Throwable t) {
+		String message = "";
+		if (t != null) {
+			String msg = t.getMessage();
+			String stackTrace = StringUtils.getStackTrace(t);
+			if (msg != null && !msg.isEmpty() && stackTrace != null && !stackTrace.isEmpty()) {
+				message = msg + "\n" + stackTrace;
+			} else if (stackTrace != null && !stackTrace.isEmpty()) {
+				message = stackTrace;
+			} else if (msg != null) {
+				message = msg;
+			}
+		}
+		report(title, message, ReportStatus.FAIL, ReportAttribute.NONE);
+	}
+
+	@Override
+	public synchronized void report(String title, String message, ReportStatus reportStatus, ReportAttribute reportAttribute) {
 		checkExecutionStatus();
 		if (isSilent()) {
 			return;
@@ -496,14 +516,17 @@ public class ListenerstManager extends DefaultReporterImpl implements
 			if (reportsBuffer == null) {
 				reportsBuffer = new ArrayList<ReportElement>();
 			}
+			int status = reportStatus == ReportStatus.PASS ? Reporter.PASS : Reporter.FAIL;
+			if (reportStatus == ReportStatus.WARNING)
+				status = Reporter.WARNING;
+
 			ReportElement currentReportElement = new ReportElement();
 			currentReportElement.setTitle(title);
 			currentReportElement.setMessage(message);
 			currentReportElement.setStatus(status);
-			currentReportElement.setBold(bold);
-			currentReportElement.setHtml(html);
-			currentReportElement.setStep(step);
-			currentReportElement.setLink(link);
+			currentReportElement.setBold(reportAttribute == ReportAttribute.BOLD);
+			currentReportElement.setHtml(reportAttribute == ReportAttribute.HTML);
+			currentReportElement.setLink(reportAttribute == ReportAttribute.LINK);
 			currentReportElement
 					.setOriginator(Thread.currentThread().getName());
 			currentReportElement.setTime(System.currentTimeMillis());
@@ -512,8 +535,8 @@ public class ListenerstManager extends DefaultReporterImpl implements
 				return;
 			}
 		}
-		remoteRunner.report(title, String.valueOf(message), status, bold, html, step, link);
-		if (status == Reporter.FAIL && !isFailToPass() && !isFailToWarning() && !isSilent()) {
+		remoteRunner.report(title, String.valueOf(message), reportStatus, reportAttribute);
+		if (reportStatus == ReportStatus.FAIL && !isFailToPass() && !isFailToWarning() && !isSilent()) {
 			if (failDebug) {
 				writeToDebugFile("Test was set to fail from report");
 			}
@@ -521,12 +544,6 @@ public class ListenerstManager extends DefaultReporterImpl implements
 			if (systemTest != null) {
 				systemTest.setPass(false);
 				systemTest.addFailCause(title);
-			}
-		}
-		
-		if (step) {
-			if (systemTest != null) {
-				systemTest.addExecutedSteps(title);
 			}
 		}
 	}
@@ -567,7 +584,7 @@ public class ListenerstManager extends DefaultReporterImpl implements
 			String title2 = "Warning: found unallowed characters from \""
 					+ StringUtils.notAllowedCharacters + "\""
 					+ " in property: " + property;
-			report(title2, false);
+			report(title2, ReportStatus.WARNING);
 			return;
 		}
 
@@ -589,11 +606,6 @@ public class ListenerstManager extends DefaultReporterImpl implements
 			return;
 		}
 		remoteRunner.checkSystemObjectStatus(soName, status, errorMessage);
-	}
-
-	public void startLevel(String level, EnumReportLevel place)
-			throws IOException {
-		startLevel(level, place.value());
 	}
 
 	public void executionEnded(String scenarioName) {

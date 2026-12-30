@@ -15,6 +15,8 @@ import jsystem.framework.FrameworkOptions;
 import jsystem.framework.JSystemProperties;
 import jsystem.framework.RunProperties;
 import jsystem.framework.common.CommonResources;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.system.SystemObjectImpl;
 import jsystem.runner.agent.clients.JSystemAgentClient;
 import jsystem.utils.FileUtils;
@@ -45,9 +47,9 @@ public class AgentConnection extends SystemObjectImpl {
 		super();
 	}
 
+	@Override
 	public void init() throws Exception {
-	
-		report.step("In agent init method");
+		report.report("In agent init method", ReportAttribute.BOLD);
 		super.init();
 
 		File f2 = new File(System.getProperty("user.dir"));
@@ -58,7 +60,7 @@ public class AgentConnection extends SystemObjectImpl {
 		File f6 = new File(f5.getParent());
 		String projectDir = FileUtils.replaceSeparator(f6.getAbsolutePath());
 		String agentDir = FileUtils.replaceSeparator(f.getAbsolutePath());
-		String runnerDir = FileUtils.replaceSeparator(System.getProperty("user.dir"));
+		String runnerDir = FileUtils.replaceSeparator(System.getProperty("user.dir"));  // HIDES A FIELD DECLARED IN LINE 42
 		String runnerDirFromSut = sut.getValue("/sut/AgentConnection/runnerDir/text()");
 		RunProperties.getInstance().setRunProperty("agentDir", agentDir);
 		if (! runnerDirFromSut.equals(" ")) {
@@ -75,7 +77,6 @@ public class AgentConnection extends SystemObjectImpl {
 	/**
 	 * Starts the agent
 	 */
-
 	public void startAgent() throws Exception {
 		String agentDir = RunProperties.getInstance().getRunProperty("agentDir");
 		File f = new File(agentDir + runAgent);
@@ -121,26 +122,27 @@ public class AgentConnection extends SystemObjectImpl {
 				client.shutAgentDown();
 				Thread.sleep(30000);
 			}catch (Exception e) {
-				report.report("The agent is down  - as expected",true);
+				report.report("The agent is down  - as expected");
 				return true;
 			}
 		}
 		return false;
 	}
+	
 	public void initClient() throws Exception {
 		client = new JSystemAgentClient(getAgentHost());
 		client.init();		
 	}
+
 	/**
 	 * Create a directory
 	 */
-
 	public boolean createDirectory(File dstDir) throws IOException {
 		if (!dstDir.exists()) {
 			dstDir.mkdir();
 			return true;
 		} else {
-			report.report("the Directory " + dstDir + " is already exists", 1);
+			report.report("the Directory " + dstDir + " already exists", ReportStatus.FAIL);
 			return false;
 		}
 	}
@@ -216,11 +218,11 @@ public class AgentConnection extends SystemObjectImpl {
 
 		String[] dirs = new String[] { "thirdparty", "lib" };
 
-		report.step("Deleting folder " + agentDir);
+		report.report("Deleting folder " + agentDir, ReportAttribute.BOLD);
 
 		FileUtils.deltree(agentDir);
 
-		report.step("Copying from " + runnerDir + " to " + agentDir);
+		report.report("Copying from " + runnerDir + " to " + agentDir, ReportAttribute.BOLD);
 
 		for (String dir : dirs) {
 			FileUtils.copyDirectory(new File(runnerDir, dir), new File(
@@ -234,8 +236,7 @@ public class AgentConnection extends SystemObjectImpl {
 					FileUtils.copyFile(toCopy, new File(agentDir, file));
 				}
 			} catch (Exception e) {
-				report.report("Failed Copying file " + file, StringUtils
-						.getStackTrace(e), true);
+				report.report("Failed Copying file " + file, StringUtils.getStackTrace(e));
 			}
 		}
 
@@ -247,7 +248,7 @@ public class AgentConnection extends SystemObjectImpl {
 
 		}
 		
-		report.step("delete unnecessary files from agentDir");
+		report.report("delete unnecessary files from agentDir", ReportAttribute.BOLD);
 		deleteUnecessaryFiles(agentDir);	
 		
 		report.report("create 'jsystem.properties' file with one property:'stdout.file.name'");

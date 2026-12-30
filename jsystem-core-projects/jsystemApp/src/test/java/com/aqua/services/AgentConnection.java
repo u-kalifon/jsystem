@@ -8,6 +8,8 @@ import java.io.IOException;
 
 import jsystem.framework.FrameworkOptions;
 import jsystem.framework.JSystemProperties;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.system.SystemObjectImpl;
 import jsystem.treeui.client.RemoteAgentClient;
 import jsystem.utils.exec.Command;
@@ -33,7 +35,7 @@ public class AgentConnection extends SystemObjectImpl {
 	}
 
 	public void init() throws Exception {
-		report.step("In agent init method");
+		report.report("In agent init method", ReportAttribute.BOLD);
 		super.init();
 	}
 
@@ -63,7 +65,7 @@ public class AgentConnection extends SystemObjectImpl {
 			dstDir.mkdir();
 			return true;
 		} else {
-			report.report("Directory already exists", 1);
+			report.report("Directory already exists", ReportStatus.FAIL);
 			return false;
 		}
 	}

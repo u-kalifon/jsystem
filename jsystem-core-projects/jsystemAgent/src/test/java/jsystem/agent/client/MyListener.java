@@ -131,5 +131,4 @@ public class MyListener extends SystemTestCase implements ExecutionListener{
 	public void setTotalTests(int totalTests) {
 		this.totalTests = totalTests;
 	}
-
 }

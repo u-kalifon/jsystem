@@ -18,8 +18,6 @@ public class ReportElement {
 
 	private boolean bold = false;
 
-	private boolean step = false;
-
 	private boolean link = false;
 
 	private boolean html = false;
@@ -34,8 +32,6 @@ public class ReportElement {
 	
 	private boolean stopLevel = false;
 	
-	private int levelPlace = -1;
-
 	public long getTime() {
 		return time;
 	}
@@ -92,14 +88,6 @@ public class ReportElement {
 		this.status = status;
 	}
 
-	public boolean isStep() {
-		return step;
-	}
-
-	public void setStep(boolean step) {
-		this.step = step;
-	}
-
 	public boolean isProperties() {
 		return properties;
 	}
@@ -130,13 +118,5 @@ public class ReportElement {
 
 	public void setStopLevel(boolean stopLevel) {
 		this.stopLevel = stopLevel;
-	}
-
-	public int getLevelPlace() {
-		return levelPlace;
-	}
-
-	public void setLevelPlace(int levelPlace) {
-		this.levelPlace = levelPlace;
 	}
 }

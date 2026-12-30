@@ -6,6 +6,7 @@
 package systemobject.examples;
 
 import jsystem.framework.TestProperties;
+import jsystem.framework.report.Reporter.ReportStatus;
 
 /**
  * @author guy.arieli
@@ -31,7 +32,7 @@ public class ParametersTest extends ParamsLevel2 {
 		for (int i = 0; i < 10; i++){
 			report.startReport("testMyTest", "i=" + i , null, "this is the test document");
 			
-			report.report("do something");
+			report.report("do something", ReportStatus.PASS);
 			
 			report.endReport();
 		}

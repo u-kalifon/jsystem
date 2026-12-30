@@ -3,31 +3,19 @@
  */
 package jsystem.framework.report;
 
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
+
 /**
- * TestReporter define the methods that should be implemented by all the system
- * reporter. The reporter should register to the ListenerManager, and will be
- * notify by the report method when a report is added.
+ * TestReporter defines the methods that should be implemented by all system
+ * reporters, and is called by Reporter when tests and APIs generate a report.
+ * The reporter should register itself with the ListenerManager, and will be
+ * notified by the report method when a report is added.
  * 
  * @author guy.arieli
  * 
  */
 public interface TestReporter {
-	/**
-	 * This method will be called by the ListenerManager when new report is
-	 * added.
-	 * 
-	 * @param title
-	 *            the report title.
-	 * @param message
-	 *            the report message
-	 * @param isPass
-	 *            true if pass
-	 * @param bold
-	 *            true if bold
-	 */
-	void report(String title, String message, boolean isPass, boolean bold);
-	
-	
 	/**
 	 * This method will be called by the ListenerManager when new report is
 	 * added.
@@ -38,14 +26,14 @@ public interface TestReporter {
 	 * @param message
 	 *            the report message
 	 * @param status
-	 *            pass/fail/warning
-	 * @param bold
-	 *            true if bold
+	 *            report status.
+	 * @param attribute
+	 *            report attribute.
 	 */
-	void report(String title, String message, int status, boolean bold);
+	void report(String title, String message, ReportStatus status, ReportAttribute attribute);
 	
 	/**
-	 * Get the reporter unick name.
+	 * Get the reporter unique name.
 	 * 
 	 * @return the reporter name.
 	 */

@@ -8,6 +8,8 @@ import java.util.Vector;
 
 import jsystem.framework.distributedexecution.DistributedRunExecutor;
 import jsystem.framework.report.ListenerstManager;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.DistributedExecutionHelper;
 import jsystem.framework.scenario.RunningProperties;
 import jsystem.framework.scenario.ScenarioHelpers;
@@ -57,7 +59,7 @@ public class JSystemAntTask extends Ant {
 		if (ScenarioHelpers.wasCurrentScenarioSignaledToAbort()){
 			String message = "Current scenario was signaled to abort. Skipping scenario execution."; 
 			log(message);
-			ListenerstManager.getInstance().report(message);
+			ListenerstManager.getInstance().report(message, null, ReportStatus.REGULAR, ReportAttribute.BOLD);
     		return;		
 		}
 

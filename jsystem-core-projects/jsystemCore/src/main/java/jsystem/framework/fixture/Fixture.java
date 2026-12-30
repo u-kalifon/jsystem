@@ -3,6 +3,8 @@
  */
 package jsystem.framework.fixture;
 
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.utils.PackageUtils;
 import junit.framework.SystemTestCase;
 
@@ -63,15 +65,15 @@ public abstract class Fixture extends SystemTestCase {
 	public void run(int direction) throws Throwable {
 		switch (direction) {
 		case SETUP_DIRECTION:
-			report.step("Fixture: " + toString() + " setUp");
+			report.report("Fixture: " + toString() + " setUp", ReportAttribute.BOLD);
 			setUp();
 			break;
 		case TEARDOWN_DIRECTION:
-			report.step("Fixture: " + toString() + " tearDown");
+			report.report("Fixture: " + toString() + " tearDown", ReportAttribute.BOLD);
 			tearDown();
 			break;
 		case TEARDOWN_FAIL_DIRECTION:
-			report.step("Fixture: " + toString() + " failTearDown");
+			report.report("Fixture: " + toString() + " failTearDown", null, ReportStatus.FAIL, ReportAttribute.BOLD);
 			failTearDown();
 			break;
 		default:

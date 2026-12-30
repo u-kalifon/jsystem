@@ -25,6 +25,8 @@ import jsystem.framework.fixture.FixtureListener;
 import jsystem.framework.report.Reporter;
 import jsystem.framework.report.RunnerListenersManager;
 import jsystem.framework.report.TestReporter;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.treeui.images.ImageCenter;
 import jsystem.utils.StringUtils;
 import jsystem.utils.TestUtils;
@@ -96,15 +98,10 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 	 * @param status
 	 *            int value to indicate Pass/Fail/Warning
 	 */
-	public void setReportStatus(int status, boolean bold) {
+	public void setReportStatus(ReportStatus status, boolean bold) {
 
 		commandsModel.addStatus(lastIndex, status, bold);
 		getTableHeader().repaint();
-	}
-
-	public void report(String title, String message, boolean isPass, boolean bold) {
-		int status = isPass? Reporter.PASS : Reporter.FAIL;
-		report(title, message, status, bold);
 	}
 
 	public String getName() {
@@ -183,7 +180,7 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 			/**
 			 * ddetermine the color for the text
 			 */
-			if (currentCommand.status == FAIL) {
+			if (currentCommand.status == ReportStatus.FAIL) {
 				textColor = new Color(0xc9, 0x16, 0x25);
 			} else {
 				if (currentCommand.bold){
@@ -257,12 +254,11 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 				} else {
 					setText(null);
 					
-					if (currentCommand.status == FAIL) {
+					if (currentCommand.status == ReportStatus.FAIL) {
 						setIcon(ImageCenter.getInstance().getImage(ImageCenter.ICON_REPORT_FAIL));
-					} else if (currentCommand.status == WARNING) {
+					} else if (currentCommand.status == ReportStatus.WARNING) {
 						setIcon(ImageCenter.getInstance().getImage(ImageCenter.ICON_REPORT_WARNING));
-					} 
-					else {
+					} else if (currentCommand.status == ReportStatus.PASS) {
 						setIcon(ImageCenter.getInstance().getImage(ImageCenter.ICON_REPORT_PASS));
 					}
 				}
@@ -403,8 +399,8 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 	 */
 	public void endTest(Test test) {
 		String testName = TestUtils.getTestName(test);
-		report("End: " + testName, null, lastTestStatus,true);
-		report("", null, true, true);
+		report("End: " + testName, null, lastTestStatus ? ReportStatus.PASS : ReportStatus.FAIL, ReportAttribute.BOLD);
+		report("", null, ReportStatus.PASS, ReportAttribute.BOLD);
 
 	}
 
@@ -416,7 +412,7 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 	public void startTest(Test test) {
 		lastTestStatus = true;
 		String testName = TestUtils.getTestName(test);
-		report("Start: " + testName, null, true, true);
+		report("Start: " + testName, null, ReportStatus.PASS, ReportAttribute.BOLD);
 	}
 
 	/*
@@ -425,7 +421,7 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 	 * @see jsystem.framework.fixture.FixtureListener#aboutToChangeTo(jsystem.framework.launcher.fixture.Fixture)
 	 */
 	public void aboutToChangeTo(Fixture fixture) {
-		report("Change fixture to: " + StringUtils.getClassName(fixture.getName()), null, true, true);
+		report("Change fixture to: " + StringUtils.getClassName(fixture.getName()), null, ReportStatus.PASS, ReportAttribute.BOLD);
 	}
 
 	/*
@@ -455,7 +451,7 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 
 	}
 
-	public void report(String title, String message, int status, boolean bold) {
+	public void report(String title, String message, ReportStatus reportStatus, ReportAttribute bold) {
 		if (RunnerListenersManager.PARAMETERS_START.equals(title)){
 			inParametersLog = true;
 		}
@@ -466,7 +462,7 @@ public class TestReporterTable extends JTable implements TestReporter, TestListe
 			return;
 		}
 		lastIndex = commandsModel.addCommand(title);
-		setReportStatus(status, bold);
+		setReportStatus(reportStatus, bold == ReportAttribute.BOLD);
 		Rectangle r = getCellRect(getRowCount(), 0, true);
 
 		r.setLocation((int) r.getX(), (int) r.getY() + 40);

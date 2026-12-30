@@ -22,6 +22,7 @@ import jsystem.framework.common.CommonResources;
 import jsystem.framework.fixture.FixtureManager;
 import jsystem.framework.report.ListenerstManager;
 import jsystem.framework.report.Summary;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.Parameter.ParameterType;
 import jsystem.framework.sut.SutFactory;
 import jsystem.utils.DateUtils;
@@ -279,7 +280,7 @@ public class ParametersManager {
 		currentTest.load();
 		currentTest.loadParametersAndValuesAndUpdateTestClass();		
 	}
-	 
+	
 	private static void retrieveTestParametersToEnvironment(SystemTest test) throws Exception {
 		if (StringUtils.isEmpty(test.getFullUUID())){
 			if (JSystemProperties.getInstance().isReporterVm()){
@@ -523,7 +524,7 @@ public class ParametersManager {
 	public static void reportExcption(Exception e,String referenceString){
 		String title = "Reference syntax is incorrect!  "+referenceString;
 		String msg = StringUtils.getStackTrace(e);
-		ListenerstManager.getInstance().report(title,msg,false);
+		ListenerstManager.getInstance().report(title, msg, ReportStatus.FAIL);
 	}
 	
 	/**

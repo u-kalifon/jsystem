@@ -13,6 +13,8 @@ import jsystem.framework.FrameworkOptions;
 import jsystem.framework.JSystemProperties;
 import jsystem.framework.RunProperties;
 import jsystem.framework.fixture.RootFixture;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.Scenario;
 import jsystem.framework.scenario.ScenariosManager;
 import jsystem.runner.agent.ProjectComponent;
@@ -150,7 +152,7 @@ public class LocalAgentTest extends SystemTestCase {
 		AnalyzerFileFinder ff = new AnalyzerFileFinder("MyFile2.txt","The test started from the middle of the scenario - as expected");
 		agentSysObj.analyze(ff);
 		
-		report.step("Set back Active scenario to be: 'agentScenarioDefault'");
+		report.report("Set back Active scenario to be: 'agentScenarioDefault'", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 	}
 
@@ -160,7 +162,7 @@ public class LocalAgentTest extends SystemTestCase {
 	 */
 	public void testLogAfterRestartAgent() throws Exception {
 
-		report.step("Synchonize before the scenario start");
+		report.report("Synchonize before the scenario start", ReportAttribute.BOLD);
 		synchoronize();
 		
 		//need to init the repoter cause we check the log folders.
@@ -185,12 +187,12 @@ public class LocalAgentTest extends SystemTestCase {
 		// End of Phase 1
 
 		//check that the engine stopped at the correct point.
-		report.step("check that the engine stopped at the correct point");
+		report.report("check that the engine stopped at the correct point", ReportAttribute.BOLD);
 		AnalyzerFileFinder ff1 = new AnalyzerFileFinder("/log/current/test_2/",false,"The log stopped at the right point when stopped the engine - as expected");
 		agentSysObj.analyze(ff1, false, false, false);
 
 		// restart the engine
-		report.step("restart the agent");
+		report.report("restart the agent", ReportAttribute.BOLD);
 		agentSysObj = (AgentConnection) system.getSystemObject("AgentConnection");
 		agentSysObj.startAgent();
 		report.report("Wait for test to finish...");
@@ -206,7 +208,7 @@ public class LocalAgentTest extends SystemTestCase {
 		AnalyzerFileFinder ff2 = new AnalyzerFileFinder("log/current/test_2/","The log continue after restart the engine - as expected");
 		agentSysObj.analyze(ff2, false, false, false);
 		
-		report.step("Synchonize after the scenario end");
+		report.report("Synchonize after the scenario end", ReportAttribute.BOLD);
 		synchoronize();
 	}
 
@@ -263,7 +265,7 @@ public class LocalAgentTest extends SystemTestCase {
 	 */
 	public void testGetCurrentProjectName() throws Exception {
 		agentSysObj.workspaceSettings(agentDir+ "jsystemApp/resources/jsystemAgentPorject/classes",	"scenarios/agentScenarioDefault");
-		report.report(agentSysObj.client.getCurrentProjectName(), 0);
+		report.report(agentSysObj.client.getCurrentProjectName(), ReportStatus.PASS);
 		sleep(5000);
 	}
 
@@ -289,9 +291,9 @@ public class LocalAgentTest extends SystemTestCase {
 		//check that the summary file delete successfully
 		File file1 = new File(agentDir + File.separator + "summary.properties");
 		if(!file1.exists()){
-			report.report("The summary file delete successfully - as expected",true);
-		} else{
-			report.report("The summary file doesnt delete successfully - not as expected",false);
+			report.report("The summary file delete successfully - as expected", ReportStatus.PASS);
+		} else {
+			report.report("The summary file doesnt delete successfully - not as expected", ReportStatus.FAIL);
 		}
 
 		//start the agent
@@ -303,11 +305,10 @@ public class LocalAgentTest extends SystemTestCase {
 		String value = p.getProperty("Number");
 
 		if (value.equals("3")) {
-			report.report("Test was repeated", true);
-
+			report.report("Test was repeated", ReportStatus.PASS);
 		} else {
 			report.report("Value is: "+Integer.parseInt(value)+ " and should be 3");
-			report.report("Failed: Test was not repeated", false);
+			report.report("Failed: Test was not repeated", ReportStatus.FAIL);
 		}
 		agentSysObj.client.enableRepeat(false);
 
@@ -321,7 +322,7 @@ public class LocalAgentTest extends SystemTestCase {
 		AgentThread agentThread;
 		// End Local Variable
 
-		report.step("Set Active scenario");
+		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 		
 		agentSysObj.client.setRepeat(5);
@@ -341,19 +342,17 @@ public class LocalAgentTest extends SystemTestCase {
 		String value = p.getProperty("Number");
 
 		if (value.equals("5")) {
-			report.report("Fail: Test was repeated - not as expected", false);
-
+			report.report("Fail: Test was repeated - not as expected", ReportStatus.FAIL);
 		} else {
-			report.report("Test was not repeated - as expected", true);
+			report.report("Test was not repeated - as expected", ReportStatus.PASS);
 		}
-
 	}
 
 	/**
 	 * Test enable endless repeat on the agent
 	 */
 	public void testSetRepeatToEndLessLoop() throws Exception {
-		report.step("Set Active scenario");
+		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 		
 		// Local Variable
@@ -381,15 +380,13 @@ public class LocalAgentTest extends SystemTestCase {
 		String value = p.getProperty("Number");
 
 		if (Integer.parseInt(value) > 3) {
-			report.report("Endless loop works correctly", true);
-
+			report.report("Endless loop works correctly", ReportStatus.PASS);
 		} else {
-			report.report("Fail: Endless loop doesnt work correctly", false);
+			report.report("Fail: Endless loop doesnt work correctly", ReportStatus.FAIL);
 		}
 
 		// In the end
 		agentSysObj.client.enableRepeat(false);
-
 	}
 
 	/**
@@ -401,9 +398,9 @@ public class LocalAgentTest extends SystemTestCase {
 
 		if (url.toString().compareTo("http://" + agentSysObj.getAgentHost().split(":")[0]+ ":8383/log\\current\\index.html") == 0
 				|| url.toString().compareTo("http://" + agentSysObj.getAgentHost().split(":")[0]+ ":8383/log/current/index.html") == 0) {
-			report.report("Log URL is valid", 0);
+			report.report("Log URL is valid", ReportStatus.PASS);
 		} else {
-			report.report("Log URL is invalid", 1);
+			report.report("Log URL is invalid", ReportStatus.FAIL);
 		}
 	}
 
@@ -411,7 +408,7 @@ public class LocalAgentTest extends SystemTestCase {
 	 * Test initializing reports on the agent
 	 */
 	public void testInitReporters() throws Exception {
-		report.step("Set Active scenario");
+		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 		
 		report.report("Start running scenario");
@@ -421,9 +418,9 @@ public class LocalAgentTest extends SystemTestCase {
 		String folderLocation=(agentDir + File.separator+"log"+File.separator+"current"+File.separator+"test_1"+File.separator);
 		File file1 = new File(folderLocation);
 		if(file1.exists()){
-			report.report("The folder 'test_1' exists before init the repoter - as expected",true);
+			report.report("The folder 'test_1' exists before init the repoter - as expected", ReportStatus.PASS);
 		} else{
-			report.report("The folder 'test_1' doesnt exist before init the repoter - not as expected",false);
+			report.report("The folder 'test_1' doesnt exist before init the repoter - not as expected", ReportStatus.FAIL);
 		}
 
 		//init reporter
@@ -432,9 +429,9 @@ public class LocalAgentTest extends SystemTestCase {
 		
 		//check that the folder 'test_1' doesn't exist cause we init the reporter.
 		if(file1.exists()){
-			report.report("Init reporter is not working fine",false);
+			report.report("Init reporter is not working fine", ReportStatus.FAIL);
 		} else{
-			report.report("Init reporter is woring fine",true);
+			report.report("Init reporter is woring fine", ReportStatus.PASS);
 		}
 	}
 
@@ -442,7 +439,7 @@ public class LocalAgentTest extends SystemTestCase {
 	 * Test pause the agent actions
 	 */
 	public void testPauseAgent() throws Exception {
-		report.step("Set Active scenario");
+		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 		// Local Variable
 		AgentThread agentThread;
@@ -460,9 +457,9 @@ public class LocalAgentTest extends SystemTestCase {
 		
 		report.report("check that the summary.properties file deleted successfully");
 		if(FileUtils.exists(summaryFileName)){
-			report.report("summary.properties was not deleted - not as excepted",false);
+			report.report("summary.properties was not deleted - not as excepted", ReportStatus.FAIL);
 		}else{
-			report.report("summary.properties was deleted - as excepted",true);
+			report.report("summary.properties was deleted - as excepted");
 		}
 		
 		report.report("start the agent");
@@ -482,18 +479,15 @@ public class LocalAgentTest extends SystemTestCase {
 
 		report.report("Check if the scenario paused by checking the value from the property file...");
 		if (Integer.parseInt(value) > 3) {
-			report.report("Fail: The agent was not paused(value = "+value+")  - not as expected", false);
+			report.report("Fail: The agent was not paused(value = "+value+") - not as expected", ReportStatus.FAIL);
 
 		} else {
-			report.report("The agent was paused  - as expected", true);
+			report.report("The agent was paused  - as expected", ReportStatus.PASS);
 		}
 		
 		// In the end
 		agentSysObj.client.enableRepeat(false);
 		agentSysObj.client.stop();
-		
-		
-
 	}
 
 	/**
@@ -504,13 +498,13 @@ public class LocalAgentTest extends SystemTestCase {
 		AgentThread agentThread;
 		// End Local Variable
 
-		report.step("Set Active scenario to be agentScenarioDefault4");
+		report.report("Set Active scenario to be agentScenarioDefault4", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault4");
 		
-		report.step("Delete files");
+		report.report("Delete files", ReportAttribute.BOLD);
 		agentSysObj.deleteFile(agentDir + "/MyFile.txt");
 		
-		report.step("verify that the file: 'myfile.txt' doesnt exist.");
+		report.report("verify that the file: 'myfile.txt' doesnt exist.", ReportAttribute.BOLD);
 		AnalyzerFileFinder ff = new AnalyzerFileFinder("MyFile.txt",false,"The file 'MyFile.txt' deleted successfully");
 		agentSysObj.analyze(ff, false, false, false);
 		
@@ -518,42 +512,42 @@ public class LocalAgentTest extends SystemTestCase {
 		String summaryFileName = agentDir + File.separator + "summary.properties";
 		FileUtils.deleteFile(summaryFileName);
 		
-		report.step("verify that the file: 'summary.properties' doesnt exist.");
+		report.report("verify that the file: 'summary.properties' doesnt exist.", ReportAttribute.BOLD);
 		AnalyzerFileFinder ff2 = new AnalyzerFileFinder("summary.properties",false,"The file 'summary.properties' deleted successfully");
 		agentSysObj.analyze(ff2, false, false, false);
 		
-		report.step("Empty 'jsystem0.log' file");
+		report.report("Empty 'jsystem0.log' file", ReportAttribute.BOLD);
 		agentSysObj.emptyFile(agentDir + "/jsystem0.log");
 
-		report.step("Start running the scenario");
+		report.report("Start running the scenario", ReportAttribute.BOLD);
 		agentThread = new AgentThread(agentSysObj.client);
 		agentThread.start(); //run
 		
-		report.step("Graceful stop the agent after 15 seconds...");
+		report.report("Graceful stop the agent after 15 seconds...", ReportAttribute.BOLD);
 		sleep(15000);
 		agentSysObj.client.gracefulStop();
 		report.report("Graceful stop has activated");
 		
-		report.step("Wait 60 sec for the first test to finish");
+		report.report("Wait 60 sec for the first test to finish", ReportAttribute.BOLD);
 		sleep(60000);
 
 		report.report("read from the summary file");
 		Properties p = FileUtils.loadPropertiesFromFile(summaryFileName);
 		String value = p.getProperty("Number");
 		
-		report.step("Check if the scenario stopped by checking the value from the property file...");
+		report.report("Check if the scenario stopped by checking the value from the property file...", ReportAttribute.BOLD);
 		if ((Integer.parseInt(value) < 50)) {
-			report.report("The agent was stoped gracefuly(vlaue="+Integer.parseInt(value)+")  - as expectd", true);
+			report.report("The agent was stoped gracefuly(vlaue="+Integer.parseInt(value)+")  - as expectd", ReportStatus.PASS);
 		} else {
-			report.report("Fail: The agent was not stoped gracefuly(vlaue="+Integer.parseInt(value)+")  - not as expected", false);
+			report.report("Fail: The agent was not stoped gracefuly(vlaue="+Integer.parseInt(value)+")  - not as expected", ReportStatus.FAIL);
 		}
 	    
-		report.step("Check that the message: 'sent graceful stop message' apear in the file 'jsystem0.log'");
+		report.report("Check that the message: 'sent graceful stop message' apear in the file 'jsystem0.log'", ReportAttribute.BOLD);
 		GrepLog grepLog = new GrepLog();
 		if (grepLog.grep(new File(agentDir + "/jsystem0.log"),"sent graceful stop message")) {
-			report.report("The message: 'sent graceful stop message'  apear in the file 'jsystem0.log'", true);
+			report.report("The message: 'sent graceful stop message' appears in the file 'jsystem0.log'", ReportStatus.PASS);
 		} else {
-			report.report("The message: 'sent graceful stop message' doesnt apear in the file 'jsystem0.log'", false);
+			report.report("The message: 'sent graceful stop message' doesnt appear in the file 'jsystem0.log'", ReportStatus.FAIL);
 		}
 		
 		report.report("check that the second test(the one that create the file: 'MyFile.txt') has not been started");
@@ -566,7 +560,7 @@ public class LocalAgentTest extends SystemTestCase {
 	 * Test stopping the agent
 	 */
 	public void testStopAgent() throws Exception {
-		report.step("Set Active scenario");
+		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 		// Local Variable
 		AgentThread agentThread;
@@ -594,7 +588,7 @@ public class LocalAgentTest extends SystemTestCase {
 		report.report("init the reporters");
 		agentSysObj.client.initReporters();
 		
-		report.step("Set Active scenario");
+		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 		
 		report.report("Start running the test");
@@ -626,7 +620,7 @@ public class LocalAgentTest extends SystemTestCase {
 	 */
 	public void testSetActiveScenario() throws Exception {
 
-		report.step("Set Active scenario");
+		report.report("Set Active scenario", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 
 		report.report("Start running the scenario: 'agentScenarioDefault'");
@@ -651,7 +645,7 @@ public class LocalAgentTest extends SystemTestCase {
 		agentSysObj.analyze(ff1, false, false, false);
 		agentSysObj.client.stop();
 		
-		report.step("Set Active scenario back to: 'agentScenarioDefault'");
+		report.report("Set Active scenario back to: 'agentScenarioDefault'", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 	}
 
@@ -662,7 +656,7 @@ public class LocalAgentTest extends SystemTestCase {
 	 */
 	public void testGetID() throws Exception {
 
-		report.step("Testing The JSystemAgent getId() Method");
+		report.report("Testing The JSystemAgent getId() Method", ReportAttribute.BOLD);
 	
 		String input = agentSysObj.client.getId();
 		Pattern p1 = Pattern.compile("\\d+\\.\\d+\\.\\d+\\.\\d+:\\d+");
@@ -670,9 +664,9 @@ public class LocalAgentTest extends SystemTestCase {
 		Matcher m1  = p1.matcher(input);
 		Matcher m2 = p2.matcher(input);
 		if (m1.find() || m2.find()) {
-			report.report("getId() Method works fine",true);
+			report.report("getId() Method works fine", ReportStatus.PASS);
 		}else{
-			report.report("getId() Method doesnt work fine",true);
+			report.report("getId() Method doesnt work fine", ReportStatus.FAIL);
 		}
 	}
 
@@ -683,11 +677,11 @@ public class LocalAgentTest extends SystemTestCase {
 	 */
 	public void testGetEngineVersion() throws Exception {
 
-		report.step("Testing The JSystemAgent getEngineVersion() Method");
+		report.report("Testing The JSystemAgent getEngineVersion() Method", ReportAttribute.BOLD);
 		try {
-			report.report("Agent " + agentSysObj.client.getId()	+ " using Jrunner version "	+ agentSysObj.client.getEngineVersion(), 0);
+			report.report("Agent " + agentSysObj.client.getId()	+ " using Jrunner version "	+ agentSysObj.client.getEngineVersion(), ReportStatus.PASS);
 		} catch (Exception e) {
-			report.report("Unable to get " + agentSysObj.client.getId()	+ "JRunner version", 1);
+			report.report("Unable to get " + agentSysObj.client.getId()	+ " JRunner version", ReportStatus.FAIL);
 		}
 	}
 
@@ -698,24 +692,24 @@ public class LocalAgentTest extends SystemTestCase {
 	 */
 	public void testSetGetActiveScenario() throws Exception {
 
-		report.step("Set the scenario to be: 'agentScenarioDefault2'");
+		report.report("Set the scenario to be: 'agentScenarioDefault2'", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault2");
 		
-		report.step("Check that the 'getActiveScenario' is working fine");
+		report.report("Check that the 'getActiveScenario' is working fine", ReportAttribute.BOLD);
 		if(agentSysObj.client.getActiveScenario().equals("agentScenarioDefault2")){
-			report.report("The 'getActiveScenario' method works fine",true);
+			report.report("The 'getActiveScenario' method works fine", ReportStatus.PASS);
 		}else{
-			report.report("The 'getActiveScenario' method doesnt work fine",false);
+			report.report("The 'getActiveScenario' method doesnt work fine", ReportStatus.FAIL);
 		}
 		
-		report.step("Start the agent");
+		report.report("Start the agent", ReportAttribute.BOLD);
 		agentSysObj.client.run();
 
-		report.step("Check that the 'setActiveScenario' method is working fine");
+		report.report("Check that the 'setActiveScenario' method is working fine", ReportAttribute.BOLD);
 		AnalyzerFileFinder ff = new AnalyzerFileFinder("MyFile2.txt","'setActiveScenario' method works fine");
 		agentSysObj.analyze(ff);
 		
-		report.step("Set back the scenario to be: 'agentScenarioDefault'");
+		report.report("Set back the scenario to be: 'agentScenarioDefault'", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 	}
 
@@ -725,12 +719,12 @@ public class LocalAgentTest extends SystemTestCase {
 	 * @throws Exception
 	 */
 	public void testGetProjectName() throws Exception {
-		report.step("Check that 'getCurrentProjectName' method is working fine");
+		report.report("Check that 'getCurrentProjectName' method is working fine", ReportAttribute.BOLD);
 
 		if (agentSysObj.client.getCurrentProjectName().equals("jsystemAgentProject")) {
-			report.report("The current project name is : " + agentSysObj.client.getCurrentProjectName()+" - as expected", true);
+			report.report("The current project name is : " + agentSysObj.client.getCurrentProjectName()+" - as expected", ReportStatus.PASS);
 		}else{
-			report.report("Error while executing 'getCurrentProjectName' Method", false);
+			report.report("Error while executing 'getCurrentProjectName' Method", ReportStatus.FAIL);
 		}
 	}
 	
@@ -742,21 +736,21 @@ public class LocalAgentTest extends SystemTestCase {
 	public void testChangeProject() throws Exception {
 
 		String projectDir = RunProperties.getInstance().getRunProperty("projectDir");
-		report.step("Changing Project");
+		report.report("Changing Project", ReportAttribute.BOLD);
 		try {
 
 			agentSysObj.client.changeProject(projectDir + "/resources/MyProject/tests");
 		} catch (Exception e) {
-			report.report("Unable to find the new project", false);
+			report.report("Unable to find the new project", ReportStatus.FAIL);
 		}
 
-		report.step("Set the scenario to be: 'agentScenarioDefault'");
+		report.report("Set the scenario to be: 'agentScenarioDefault'", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioDefault");
 		
-		report.step("Start the agent");
+		report.report("Start the agent", ReportAttribute.BOLD);
 		agentSysObj.client.run();
 
-		report.step("Check that the agent run the test from the other project(MyProject)");
+		report.report("Check that the agent run the test from the other project(MyProject)", ReportAttribute.BOLD);
 		AnalyzerFileFinder ff = new AnalyzerFileFinder("MyFile3.txt","The project was successfully switched");
 		agentSysObj.analyze(ff);
 	}
@@ -769,45 +763,44 @@ public class LocalAgentTest extends SystemTestCase {
 		
 	}
 	
-	
 	public void testcheckListener() throws Exception{
 		agentSysObj.workspaceSettings(RunProperties.getInstance().getRunProperty("projectDir")+"/resources/jsystemAgentProject/classes","scenarios/agentScenarioEvents");
 		ScenariosManager.init();
 		
 		//the following scenario contains 12 tests: 3 that pass , 3 with failure, 3 with warning and 3 with error in random order!!
-		report.step("change the active scenario to be: 'agentScenarioEvents' ");
+		report.report("change the active scenario to be: 'agentScenarioEvents' ", ReportAttribute.BOLD);
 		agentSysObj.client.setActiveScenario("scenarios/agentScenarioEvents");
-		report.step("add listener");
+		report.report("add listener", ReportAttribute.BOLD);
 		MyListener myListener = new MyListener();
 		agentSysObj.client.addListener(myListener);
-		report.step("start the scenario");
+		report.report("start the scenario", ReportAttribute.BOLD);
 		agentSysObj.client.run();
 		sleep(3000);
 		
 		report.report("check that the listener works");
 		
 		if(myListener.getTotalTests() != 12){
-			report.report("Not all tests run. missing: "+(12-myListener.getTotalTests()),false);
+			report.report("Not all tests run. missing: " + (12-myListener.getTotalTests()), ReportStatus.FAIL);
 		}else{
-			report.report("All the 12 tests run",true);
+			report.report("All the 12 tests run", ReportStatus.PASS);
 		}
 		
 		if(myListener.getTestsThatFailed() != 3){
-			report.report("problem with 'Failure Event' - counter= "+myListener.getTestsThatFailed(),false);
+			report.report("problem with 'Failure Event' - counter= " + myListener.getTestsThatFailed(), ReportStatus.FAIL);
 		}else{
-			report.report("'Failure Event' - counter = 3",true);
+			report.report("'Failure Event' - counter = 3", ReportStatus.PASS);
 		}
 		
 		if(myListener.getTestsWithWarning() != 3){
-			report.report("problem with 'Warning Event' - counter ="+myListener.getTestsWithWarning(),false);
+			report.report("problem with 'Warning Event' - counter =" + myListener.getTestsWithWarning(), ReportStatus.FAIL);
 		}else{
-			report.report("'Warning Event' - counter = 3",true);
+			report.report("'Warning Event' - counter = 3");
 		}
 		
 		if(myListener.getTestsThatThrowException() != 3){
-			report.report("problem with 'Error Event' - counter= "+myListener.getTestsThatThrowException(),false);
+			report.report("problem with 'Error Event' - counter= " + myListener.getTestsThatThrowException(), ReportStatus.FAIL);
 		}else{
-			report.report("'Error Event' - counter = 3",true);
+			report.report("'Error Event' - counter = 3", ReportStatus.PASS);
 		}
 	}
 	
@@ -823,7 +816,7 @@ public class LocalAgentTest extends SystemTestCase {
 
 	private void printListOfDir(){
 		report.report("print list of folders");
-		File f2 = new File(agentDir + "/log/current/");
+		File f2 = new File(agentDir + "/log/");
 		report.report("log directory : " + f2.getAbsolutePath());
 		String[] dirs = FileUtils.listDirs(f2);
 		for (String dir : dirs) {
@@ -850,15 +843,15 @@ public class LocalAgentTest extends SystemTestCase {
 		File zippedProject = null;
 		// End New Local Variable
 		// Zipping
-		report.step("Creating zip file from " + projectClasses);
+		report.report("Creating zip file from " + projectClasses, ReportAttribute.BOLD);
 		ProjectZip zipper = new ProjectZip(new File(projectClasses));
 		zippedProject = zipper.zipProject(ProjectComponent.values());
 		String projectName = ProjectZip.getProjectNameFromClassesPath(new File(	projectClasses));
-		report.step("Sending the project " + projectName+ " in zip file");
+		report.report("Sending the project " + projectName+ " in zip file", ReportAttribute.BOLD);
 		agentConnection.client.synchronizeProject(zippedProject,projectName, currentScenario, sutFile,null,null);
 //		agentSysObj.client.synchronizeProject(zippedProject,projectName, currentScenario, sutFile);
 		
 		// End Zipping
-	report.step("End of Synchronize - zipping and etc.");
+		report.report("End of Synchronize - zipping and etc.", ReportAttribute.BOLD);
 	}
 }

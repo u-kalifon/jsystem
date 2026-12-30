@@ -153,15 +153,6 @@ public class SystemTestCaseImpl {
 		return pass;
 	}
 
-	public void sleep(long time) {
-		report.report("Sleep " + (time / 1000) + " sec.");
-		try {
-			Thread.sleep(time);
-		} catch (InterruptedException e) {
-			return;
-		}
-	}
-	
 	public String getExecutedSteps() {
 		if (executedSteps == null) {
 			return "";

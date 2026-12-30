@@ -27,6 +27,8 @@ import jsystem.framework.fixture.FixtureManager;
 import jsystem.framework.report.ExecutionListener;
 import jsystem.framework.report.JSystemListeners;
 import jsystem.framework.report.ListenerstManager;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.report.RunnerListenersManager;
 import jsystem.framework.scenario.RunnerTest;
 import jsystem.framework.scenario.RunningProperties;
@@ -34,10 +36,9 @@ import jsystem.framework.scenario.ScenariosManager;
 import jsystem.runner.ErrorLevel;
 import jsystem.runner.WaitDialog;
 import jsystem.runner.WaitDialog.WaitDialogListner;
-import jsystem.runner.agent.publisher.Publisher;
-import jsystem.runner.agent.publisher.PublisherManager;
 import jsystem.runner.agent.tests.PublishTest;
 import jsystem.runner.remote.RemoteTestRunner.RemoteMessage;
+import jsystem.utils.ObjectUtils;
 import jsystem.utils.StringUtils;
 import jsystem.utils.exec.Command;
 import jsystem.utils.exec.Execute;
@@ -314,10 +315,14 @@ public class RemoteExecutorImpl implements RemoteExecutor {
 							return;
 						}
 						try {
-							reporter.report(m.getField(0), m.getField(1), Integer.parseInt(m.getField(2)), Boolean
-									.valueOf(m.getField(3)).booleanValue(), Boolean.valueOf(m.getField(4))
-									.booleanValue(), Boolean.valueOf(m.getField(5)).booleanValue(),
-									Boolean.valueOf(m.getField(6)).booleanValue());
+							ReportStatus status = ObjectUtils.parseEnum(m.getField(2), ReportStatus.class, ReportStatus.REGULAR);
+							ReportAttribute attribute = ObjectUtils.parseEnum(m.getField(3), ReportAttribute.class, ReportAttribute.NONE);
+
+							reporter.report(
+								m.getField(0), 	// title
+								m.getField(1), 	// message
+								status, 
+								attribute);
 						} catch (Throwable t) {
 							throw new Exception("Fail to report:\n" + StringUtils.getStackTrace(t) + "\n"
 									+ m.toString());
@@ -329,7 +334,7 @@ public class RemoteExecutorImpl implements RemoteExecutor {
 							return;
 						}
 						try {
-							reporter.startLevel(m.getField(0), Integer.parseInt(m.getField(1)));
+							reporter.startLevel(m.getField(0));
 						} catch (Throwable t) {
 							throw new Exception("Fail to start a new Level:\n" + StringUtils.getStackTrace(t) + "\n"
 									+ m.toString());
@@ -375,13 +380,13 @@ public class RemoteExecutorImpl implements RemoteExecutor {
 						reporter.setFailToWarning(Boolean.valueOf(m.getField(0)).booleanValue());
 						break;
 					case M_SET_SILENT:
-						reporter.setSilent(Boolean.valueOf(m.getField(0)).booleanValue());
+						// Deprecated: ignored. Kept to preserve RemoteMessage ordinal values on the wire.
 						break;
 					case M_SET_TIME_STAMP:
 						// Deprecated: ignored. Kept to preserve RemoteMessage ordinal values on the wire.
 						break;
 					case M_STEP:
-						reporter.step(m.getField(0));
+						// Deprecated: ignored. Kept to preserve RemoteMessage ordinal values on the wire.
 						break;
 					case M_TEST_START:
 						if (!running) {

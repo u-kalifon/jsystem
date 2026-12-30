@@ -53,7 +53,6 @@ public class MonitorsManager implements TestListener {
 		runningMonitors.put(monitor.getName(), thread);
 	}
 
-	@SuppressWarnings("deprecation")
 	public synchronized void stopMontior(Monitor monitor) {
 		report.report("stop monitor: " + monitor.getName());
 		Thread t = (Thread) runningMonitors.remove(monitor.getName());
@@ -71,7 +70,6 @@ public class MonitorsManager implements TestListener {
 
 	}
 
-	@SuppressWarnings("deprecation")
 	public synchronized void closeAllMonitors() {
 		Iterator<Thread> iter = runningMonitors.values().iterator();
 		while (iter.hasNext()) {

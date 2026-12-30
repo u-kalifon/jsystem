@@ -50,6 +50,8 @@ public class PythonInterpreter {
                     LoggerFactory = java.type("org.slf4j.LoggerFactory")
                     SystemManagerImpl = java.type("jsystem.framework.system.SystemManagerImpl")
                     ListenerstManager = java.type("jsystem.framework.report.ListenerstManager")
+                    ReportStatus = java.type("jsystem.framework.report.Reporter$ReportStatus")
+                    ReportAttribute = java.type("jsystem.framework.report.Reporter$ReportAttribute")
                     SutFactory = java.type("jsystem.framework.sut.SutFactory")
                     MonitorsManager = java.type("jsystem.framework.monitor.MonitorsManager")
                     RunProperties = java.type("jsystem.framework.RunProperties")

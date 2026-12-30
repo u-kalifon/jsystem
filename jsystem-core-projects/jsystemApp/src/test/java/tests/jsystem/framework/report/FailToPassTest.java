@@ -5,26 +5,26 @@
  */
 package tests.jsystem.framework.report;
 
-import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportStatus;
 import junit.framework.SystemTestCase;
 
 public class FailToPassTest extends SystemTestCase {
 	public void testSetFailToPass(){
 		report.setFailToPass(true);
-		report.report("this report originaly failed", " ", false);
+		report.report("this report originaly failed", " ", ReportStatus.FAIL);
 	}
 	public void testSetFailToWarning() throws Exception{
 		report.setFailToWarning(true);
-		report.report("this report originaly failed", " ", false);
-		report.report("this report originaly failed", " ", false);
-		report.report("this report originaly failed", " ", false);
+		report.report("this report originaly failed", " ", ReportStatus.FAIL);
+		report.report("this report originaly failed", " ", ReportStatus.FAIL);
+		report.report("this report originaly failed", " ", ReportStatus.FAIL);
 		throw new Exception("test fail");
 		//report.report(report.getCurrentTestFolder());
 	}
 	public void testWarning(){
-		report.report("this report originaly warn", " ",Reporter.WARNING,false);
-		report.report("this report originaly warn", " ",Reporter.WARNING,false);
+		report.report("this report originaly warn", " ",ReportStatus.WARNING);
+		report.report("this report originaly warn", " ",ReportStatus.WARNING);
 		
-		report.report(report.getCurrentTestFolder());
+		report.report(report.getCurrentTestFolder(), ReportStatus.REGULAR);
 	}
 }

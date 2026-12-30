@@ -44,11 +44,8 @@ public class RemoteAgentClientTest extends SystemTestCase {
 	}
 	
 	public void testWaitForAgentToBeAvailable () throws Exception{
-		
-	
-		
 		System.out.println("The current project name is : " + agentSysObj.client.getCurrentProjectName());
-		report.report("The Current Agent ID " + agentSysObj.client.getId(),0);
+		report.report("The Current Agent ID " + agentSysObj.client.getId());
 		report.report("The Agent " + agentSysObj.client.getId() +" working on ver " + agentSysObj.client.getEngineVersion());
 		// Setting the active scenario
 		agentSysObj.client.setActiveScenario(new Scenario(new File(agentDir
@@ -87,6 +84,4 @@ public class RemoteAgentClientTest extends SystemTestCase {
 			System.out.println("Agent is NOT Ready to work");
 		}
 	}
-	
-
 }

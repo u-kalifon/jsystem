@@ -9,7 +9,7 @@ import org.junit.Test;
 
 import jsystem.framework.ParameterProperties;
 import jsystem.framework.TestProperties;
-import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.Parameter;
 import jsystem.framework.scenario.UseProvider;
 import junit.framework.SystemTestCase4;
@@ -58,7 +58,7 @@ public class TestsExamples extends SystemTestCase4 {
 	@Test
 	@TestProperties(name = "Report Failure", paramsInclude = { "" })
 	public void reportFailure() {
-		report.report("Failure", false);
+		report.report("Failure", ReportStatus.FAIL);
 	}
 
 	/**
@@ -79,7 +79,7 @@ public class TestsExamples extends SystemTestCase4 {
 	@Test
 	@TestProperties(name = "Report Warning", paramsInclude = { "" })
 	public void reportWarning() {
-		report.report("Warning", Reporter.WARNING);
+		report.report("Warning", ReportStatus.WARNING);
 	}
 
 	/**
@@ -103,11 +103,11 @@ public class TestsExamples extends SystemTestCase4 {
 	@Test
 	@TestProperties(name = "Report With Levels", paramsInclude = { "" })
 	public void reportWithLevels() throws IOException {
-		report.startLevel("Starting level", 2);
+		report.startLevel("Starting level");
 		try {
 			report.report("Inside level");
 			report.report("Inside level");
-			report.startLevel("Starting level", 2);
+			report.startLevel("Starting level");
 			try {
 				report.report("Inside level");
 			} finally {

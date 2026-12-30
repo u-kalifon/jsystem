@@ -40,20 +40,6 @@ public abstract class Monitor implements Runnable {
 	 */
 	public SystemObjectManager system = SystemManagerImpl.getInstance();
 
-	/**
-	 * Go to sleep
-	 * 
-	 * @param time
-	 *            sleep time
-	 */
-	public void sleep(long time) {
-		report.report("Sleep " + (time / 1000) + " sec.");
-		try {
-			Thread.sleep(time);
-		} catch (InterruptedException e) {
-		}
-	}
-
 	public String getName() {
 		return name;
 	}

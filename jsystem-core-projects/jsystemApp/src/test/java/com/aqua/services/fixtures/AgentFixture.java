@@ -30,7 +30,7 @@ public class AgentFixture extends Fixture {
 	 * Start and upload the agent
 	 */
 	public void setUp() throws Exception {
-		report.report("fixture set up");
+		report.report("fixture setup");
 		agentSysObj = (AgentConnection) system
 				.getSystemObject("AgentConnection");
 		agentSysObj.startAgent();

@@ -17,7 +17,6 @@ import jsystem.framework.FrameworkOptions;
 import jsystem.framework.JSystemProperties;
 import jsystem.framework.common.CommonResources;
 import jsystem.utils.FileUtils;
-import jsystem.utils.StringUtils;
 import junit.framework.JSystemJUnit4ClassRunner;
 import junit.framework.SystemTest;
 import junit.framework.Test;
@@ -45,76 +44,34 @@ public abstract class DefaultReporterImpl implements Reporter {
 
 	protected boolean buffering = false;
 
-	public void report(String title, String message, boolean status, boolean bold) {
-		int stat;
-		if (status) {
-			stat = Reporter.PASS;
-		} else {
-			stat = Reporter.FAIL;
-		}
-		report(title, message, stat, bold, false, false, false);
+	public void report(String title, String message, ReportStatus status) {
+		report(title, message, status, ReportAttribute.NONE);
 	}
 
-	public void report(String title, String message, boolean status) {
-		report(title, message, status, false);
-
-	}
-
-	public void report(String title, boolean status) {
+	public void report(String title, ReportStatus status) {
 		report(title, null, status);
 	}
 
+	@Override
 	public void report(String title) {
-		report(title, true);
+		report(title, ReportStatus.REGULAR);
 	}
 
-	public void step(String stepDescription) {
-		report(stepDescription, null, Reporter.PASS, false, false, true, false);
-	}
-
-	public void report(String title, Throwable t) {
-		report(title, StringUtils.getStackTrace(t), false);
-	}
-
-	public void reportHtml(String title, String html, boolean status) {
-		int stat;
-		if (status) {
-			stat = Reporter.PASS;
-		} else {
-			stat = Reporter.FAIL;
-		}
-
-		report(title, html, stat, false, true, false, false);
-	}
-
+	@Override
 	public void addLink(String title, String link) {		
-		report(title, link, Reporter.PASS, false, false, false, true);
+		report(title, link, ReportStatus.REGULAR, ReportAttribute.LINK);
 	}
 
-	public void report(String title, int status) {
-		report(title, null, status, false, false, false, false);
-	}
-	
-	public void report(String title, String message, int status) {
-		report(title, message, status, false, false, false, false);
-	}
-	
-	public void report(String title, String message, int status, boolean bold) {
-		report(title, message, status, bold, false, false, false);
-	}
-	
+	@Override
 	public void report(String title, ReportAttribute attribute){
-		report(title,null, Reporter.PASS, attribute);
+		report(title,null, ReportStatus.REGULAR, attribute);
 	}
 	
+	@Override
 	public void report(String title, String message, ReportAttribute attribute){
-		report(title,message, Reporter.PASS, attribute);
+		report(title,message, ReportStatus.REGULAR, attribute);
 	}
 	
-	public void report(String title, String message, int status, ReportAttribute attribute){
-		report(title, message, status, attribute == ReportAttribute.BOLD, attribute == ReportAttribute.HTML, attribute == ReportAttribute.STEP, attribute == ReportAttribute.LINK);
-	}
-
 	public boolean isFailToPass() {
 		return failToPass;
 	}
@@ -208,7 +165,7 @@ public abstract class DefaultReporterImpl implements Reporter {
 		this.printBufferdReportsInRunTime = printBufferdReportsInRunTime;
 		if (printBufferdReportsInRunTime){
 			try {
-				startLevel("Reports in buffer", 0);
+				startLevel("Reports in buffer");
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
@@ -216,10 +173,6 @@ public abstract class DefaultReporterImpl implements Reporter {
 		buffering = true;		
 	}
 	
-	public void startLevel(String level) throws IOException{
-		startLevel(level, Reporter.CurrentPlace);
-	}
-
 	public void stopBufferingReports() {
 		buffering = false;
 		if (printBufferdReportsInRunTime){
@@ -234,7 +187,7 @@ public abstract class DefaultReporterImpl implements Reporter {
 	public void report(ReportElement report) {
 		if(report.isStartLevel()){
 			try {
-				startLevel(report.getTitle(), report.getLevelPlace());
+				startLevel(report.getTitle());
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
@@ -245,8 +198,21 @@ public abstract class DefaultReporterImpl implements Reporter {
 				e.printStackTrace();
 			}
 		} else {
-			report(report.getTitle(), report.getMessage(), report.getStatus(), report.isBold(), report.isHtml(), report
-					.isStep(), report.isLink());
+			ReportStatus status = switch (report.getStatus()) {
+				case Reporter.PASS -> ReportStatus.PASS;
+				case Reporter.FAIL -> ReportStatus.FAIL; 
+				case Reporter.WARNING -> ReportStatus.WARNING;
+				default -> ReportStatus.REGULAR;
+			};
+
+			ReportAttribute attribute = ReportAttribute.NONE;
+			if (report.isBold())
+				attribute = ReportAttribute.BOLD;
+			if (report.isHtml())
+				attribute = ReportAttribute.HTML;
+			if (report.isLink())
+				attribute = ReportAttribute.LINK;
+			report(report.getTitle(), report.getMessage(), status, attribute);
 		}		
 	}
 	

@@ -30,6 +30,8 @@ import jsystem.framework.JSystemProperties;
 import jsystem.framework.RunProperties;
 import jsystem.framework.common.CommonResources;
 import jsystem.framework.report.ListenerstManager;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.flow_control.AntFlowControl;
 import jsystem.utils.FileUtils;
 import jsystem.utils.SortedProperties;
@@ -1613,7 +1615,7 @@ public class ScenarioHelpers {
 			RunProperties.getInstance().setRunProperty(
 					RunningProperties.ABORT_CURRENT_SCENARIO_EXECUTION, "true");
 			ListenerstManager.getInstance().report(
-					"Scenario abort flag was raised");
+					"Scenario abort flag was raised", null, ReportStatus.WARNING, ReportAttribute.BOLD);
 		} catch (IOException e) {
 			log.debug("Problem checking scenario as test flag");
 		}

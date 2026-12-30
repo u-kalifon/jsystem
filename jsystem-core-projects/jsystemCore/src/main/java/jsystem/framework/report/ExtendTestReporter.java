@@ -13,8 +13,6 @@ public interface ExtendTestReporter extends TestReporter {
 
 	public void saveFile(String fileName, byte[] content);
 
-	public void report(String title, String message, int status, boolean bold, boolean html, boolean link);
-
 	public void startSection();
 
 	public void endSection();

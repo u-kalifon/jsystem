@@ -34,6 +34,7 @@ import jsystem.framework.ParameterProperties;
 import jsystem.framework.TestProperties;
 import jsystem.framework.report.ListenerstManager;
 import jsystem.framework.report.RunnerListenersManager;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.Parameter.ParameterType;
 import jsystem.framework.scripts.ScriptEngine;
 import jsystem.framework.scripts.ScriptExecutor;
@@ -1373,7 +1374,7 @@ public class RunnerTest implements JTest, UIHandler {
 				// value that is longer part of the enum, the value becomes null
 				// without proper message
 				ListenerstManager.getInstance().report(
-						"Failed to set value to parameter with name '" + currentParameter.getName() + "'", 2);
+						"Failed to set value to parameter with name '" + currentParameter.getName() + "'", ReportStatus.WARNING);
 				log.warn("Failed to set value to parameter with name '" + currentParameter.getName()
 						+ "'", e);
 

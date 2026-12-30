@@ -14,6 +14,8 @@ import jsystem.framework.common.CommonResources;
 import jsystem.framework.monitor.MonitorsManager;
 import jsystem.framework.report.ListenerstManager;
 import jsystem.framework.report.Reporter;
+import jsystem.framework.report.Reporter.ReportAttribute;
+import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.Parameter;
 import jsystem.framework.scenario.ValidationError;
 import jsystem.framework.sut.Sut;
@@ -162,7 +164,7 @@ public abstract class SystemTestCase extends TestCase implements SystemTest, UIE
 	public void runBare() throws Throwable {
 		try { // test setup and main run
 			jsystemTestPreExecution(this);
-			report.report("setUp execution", null, true, true);
+			report.report("setUp execution", null, ReportStatus.PASS, ReportAttribute.BOLD);
 			Throwable exceptionInSetupOrTest = null;
 			try {
 				setUp();
@@ -181,7 +183,7 @@ public abstract class SystemTestCase extends TestCase implements SystemTest, UIE
 			} finally { // start tearDown
 				cancelException();
 				report.closeAllLevels();
-				report.report(CommonResources.TEARDOWN_STRING, null, true, true);
+				report.report(CommonResources.TEARDOWN_STRING, null, ReportStatus.PASS, ReportAttribute.BOLD);
 				try {
 					tearDown();
 				} catch (Throwable tt) {
@@ -296,15 +298,6 @@ public abstract class SystemTestCase extends TestCase implements SystemTest, UIE
 		return testCaseImpl.isPassAccordingToFlags();
 	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see junit.framework.SystemTest#sleep(long)
-	 */
-	public void sleep(long time) {
-		testCaseImpl.sleep(time);
-	}
-
 	public TestResult getTestResult() {
 		if (testCaseImpl != null) {
 			return testCaseImpl.testResult;
@@ -407,4 +400,12 @@ public abstract class SystemTestCase extends TestCase implements SystemTest, UIE
 		testCaseImpl.initFlags();
 	}
 
+	@Override
+	public void sleep(long time) {
+		try {
+			Thread.sleep(time);
+		} catch (InterruptedException ignore) {
+			
+		}
+	}
 }
