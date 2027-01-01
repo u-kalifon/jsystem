@@ -9,6 +9,7 @@ import org.junit.Test;
 
 import jsystem.framework.ParameterProperties;
 import jsystem.framework.TestProperties;
+import jsystem.framework.report.Reporter.ReportAttribute;
 import jsystem.framework.report.Reporter.ReportStatus;
 import jsystem.framework.scenario.Parameter;
 import jsystem.framework.scenario.UseProvider;
@@ -49,7 +50,7 @@ public class TestsExamples extends SystemTestCase4 {
 	@Test
 	@TestProperties(name = "Report Success", paramsInclude = { "" })
 	public void reportSuccess() {
-		report.report("Success");
+		report.report("Success", ReportStatus.PASS);
 	}
 
 	/**
@@ -69,7 +70,7 @@ public class TestsExamples extends SystemTestCase4 {
 	@Test
 	@TestProperties(name = "Report Error", paramsInclude = { "" })
 	public void reportError() throws Exception {
-		report.report("Error");
+		report.report("Throwing an Error exception...");
 		throw new Exception("Error");
 	}
 
@@ -141,6 +142,16 @@ public class TestsExamples extends SystemTestCase4 {
 			"canYouSeeMe", "canYouEditMe" })
 	public void controlParametersAttributes() {
 		report.report("Using handle UI event for controlling parameters attibutes");
+	}
+
+	/**
+	 * Log an HTML log line
+	 * 
+	 */
+	@Test
+	@TestProperties(name = "HTML log example", paramsInclude = { "" })
+	public void htmlLog() {
+		report.report("Example <b>HTML</b> <i>log</i>", ReportAttribute.HTML);
 	}
 
 	@Override
