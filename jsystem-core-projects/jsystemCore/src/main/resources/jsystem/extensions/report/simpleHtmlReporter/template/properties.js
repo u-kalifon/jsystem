@@ -1,3 +1,3 @@
 var properties = {
-  "JSystem version": "6.4.2-SNAPSHOT"
+  "JSystem version": "6.6.0-SNAPSHOT"
 };

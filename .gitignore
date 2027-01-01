@@ -37,7 +37,6 @@ jsystem-core-projects/jsystemCore/file.properties
 jsystem-core-projects/jsystemApp/.run.properties
 jsystem.properties.bu
 runnerState.properties
-log
 myFile.txt
 *.xml.versionsBackup
 difido.properties
